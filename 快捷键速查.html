@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Windows 快捷键速查。按操作、软件或组合键查找，查看键位、收藏和打印。">
+<title>快捷键速查 · Windows</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2324282c' width='32' height='32' rx='7'/%3E%3Cpath fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' d='M23 9v9H9m5-5-5 5 5 5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --ink:#1d2126;--text:#2c3137;--sub:#60676f;--muted:#747b85;--soft:#9aa0a8;--line:#e2e5e8;--rule:#edf0f1;--paper:#fff;--key:#fafbfc;--rim:#dadddf;--faint:#f4f5f6;--hover:#f6f8f9;--accent:#145caf;--blue:#1059ae;--pale:#eef5fe;--gold:#d59221;--star:#bdc3c9;--lift:0 5px 24px #15212a10,0 1px 4px #20253006;--gut:clamp(28px,5vw,68px)
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --ink:#f3f4f5;--text:#e1e3e6;--sub:#bdc2ca;--muted:#a3a9b2;--soft:#969ea8;--line:#35383d;--rule:#2a2d31;--paper:#17191b;--key:#26292d;--rim:#42474d;--faint:#222528;--hover:#21252a;--accent:#85baff;--pale:#242f3e;--gold:#f5bc54;--star:#5d666e;--lift:0 4px 24px #0003
+}
+html{scrollbar-gutter:stable;scroll-padding-top:132px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{color:inherit;background:none;border:0;font:inherit;padding:0;margin:0}
+button,a,select{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:7px;transition:color .14s,background-color .14s}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible,.category:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}svg{display:block;pointer-events:none;flex-shrink:0}a{color:var(--accent);text-underline-offset:3px}
+[hidden]{display:none!important}.unseen{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.wrap{width:min(1040px,calc(100% - 100px));margin-inline:auto}
+.top,.actions,.searchbox,.bar,#tabs,.toggle,.comb,.chosen,.footact,.part,.ctx,footer,.category{display:flex;align-items:center}
+.top{height:76px;padding-top:6px}
+h1{font-size:21px;font-weight:680;line-height:32px;display:flex}.brand{letter-spacing:.35px;gap:10px}
+.platform{color:var(--muted);font-size:14px;line-height:17px;margin:3px 0 0 16px;padding-left:16px;border-left:1px solid var(--rim)}
+.actions{margin-left:auto;gap:5px}.quiet{color:var(--sub);font-size:14px;border-radius:6px;font-weight:500}
+.quiet:hover,.quiet[aria-pressed=true]{background:var(--faint);color:var(--ink)}
+.square{width:35px;height:35px;flex-shrink:0;border-radius:6px}.square svg,.actions svg{width:18px;height:18px}
+#mine{padding:6px 9px;gap:0}#mine svg{margin-right:7px}#mine[aria-pressed=true]{color:var(--ink)}
+#mine[aria-pressed=true] svg,.favorite[aria-pressed=true] svg,.starred svg{fill:var(--gold);color:var(--gold)}
+#saved:not(:empty){margin-left:7px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.divider{width:1px;height:17px;background:var(--line);margin:0 7px;flex-shrink:0}
+.tools{position:sticky;top:0;background:var(--paper);padding-top:10px;z-index:4}
+.tools.pinned{box-shadow:0 3px 7px #1f2a3810}
+.searchbox{position:relative;border:1px solid #d6dade;border-radius:10px;height:54px;gap:13px;padding:0 9px 0 17px;box-shadow:0 1px 3px #19243208;transition:border-color .15s,box-shadow .15s}
+[data-theme=dark] .searchbox{border-color:var(--rim)}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.searchbox label{color:var(--sub);cursor:text}.searchbox label svg{width:21px;height:21px}
+.searchbox .divider{margin:0 0 0 2px;height:21px}.searchbox .quiet{color:var(--sub);height:34px}.searchbox .quiet:hover{color:var(--ink)}
+#q{min-width:0;flex:1;width:0;height:100%;outline:0;font-size:16px;appearance:none}
+#q::placeholder{color:#868e97}#q::-webkit-search-cancel-button{display:none}
+#pick{padding:0 10px;margin-left:-6px;gap:8px}#pick svg{width:19px;height:19px}
+#slash{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:14px/1 "Segoe UI",sans-serif}
+#clear{width:27px;height:27px}
+.quick{position:absolute;top:calc(100% + 5px);left:-1px;right:-1px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);padding:8px;background:var(--paper);box-shadow:var(--lift);border-radius:9px;z-index:5}
+.quick button{color:var(--sub);font-size:14px;padding:6px 10px;border-radius:5px}
+.quick button:hover{background:var(--faint);color:var(--ink)}
+.bar{gap:18px;border-bottom:1px solid var(--line);margin-top:8px}
+#tabs{align-items:stretch;gap:clamp(20px,2.75vw,37px)}
+#tabs button,.category{height:52px;color:var(--sub);font-weight:500;font-size:14.5px;outline-offset:-2px;border-radius:1px}
+#tabs button{position:relative}#tabs button:hover,.category:hover{color:var(--ink)}
+#tabs button[aria-pressed=true],.category.current{color:var(--accent);font-weight:650}
+#tabs button[aria-pressed=true]:after,.category.current:after{position:absolute;content:"";left:0;right:0;bottom:-1px;height:2px;background:var(--accent);border-radius:1px}
+.category{display:none;position:relative;gap:4px}
+.category select{position:absolute;opacity:0;inset:0;width:100%}.category option{background:var(--paper);color:var(--ink)}
+.toggle{margin-left:auto;gap:2px}
+.toggle button{width:31px;height:29px;border-radius:5px;color:var(--muted)}.toggle svg{height:18px;width:18px}
+#resultsLabel:not(.unseen){font-weight:620;font-size:16px;padding:25px 0 12px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line)}
+#total{color:var(--muted);font-size:13px;font-weight:400}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}
+#results.home{row-gap:32px;padding-top:27px}
+#results.rows{grid-template-columns:1fr}
+#results.catalog{display:block}
+.catalog .group{margin-top:27px}
+.group h3 span{margin-left:3px;font-size:13px;font-weight:400;color:var(--muted)}
+.groupItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}
+.rows .groupItems{grid-template-columns:1fr}
+.group h3{display:flex;align-items:center;font-size:16px;font-weight:650;gap:9px;border-bottom:1px solid var(--line);padding-bottom:13px;line-height:23px}
+.group h3 svg{color:var(--sub);width:18px;height:18px}
+.card{display:grid;align-items:center;position:relative;grid-template-columns:minmax(0,1fr) auto 26px;column-gap:15px;min-height:50px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.card:hover{background:var(--hover);box-shadow:8px 0 var(--hover),-8px 0 var(--hover)}
+.label{grid-column:1;grid-row:1;white-space:normal;justify-content:flex-start;line-height:1.5;text-align:left;color:var(--text);font-size:15px;font-weight:400;overflow-wrap:anywhere}
+.label:after{content:"";position:absolute;inset:0;border-radius:4px}
+.label:focus-visible{outline:none}.label:focus-visible:after{outline:2px solid var(--accent);outline-offset:2px}
+.ctx{font-size:12.5px;line-height:18px;color:var(--muted);gap:6px}
+.card .ctx{grid-column:1;grid-row:2;padding-top:2px}
+.card .ctx:empty{display:none}
+.card .favorite{grid-column:3;grid-row:1/3;position:relative;justify-self:end;margin:-3px 0;color:var(--star);width:26px;height:30px}
+.favorite:after{content:"";position:absolute;inset:-5px 0 -5px -4px}
+.favorite svg{height:16px;width:16px;stroke-width:1.65}
+.favorite:hover{color:var(--gold)}.favorite:hover svg{fill:color-mix(in srgb,var(--gold) 8%,transparent)}
+.comb{gap:6px;flex-wrap:wrap}
+.card .comb{grid-column:2;grid-row:1/3;justify-self:end;flex-wrap:nowrap}
+.comb kbd{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:26px;gap:4px;padding:0 8px;border-radius:6px;border:1px solid var(--rim);box-shadow:0 1px 0 var(--rim);background:var(--key);color:var(--text);font:550 13px/1 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.comb kbd svg{height:11px;width:11px;display:none}
+.comb kbd.arrow{font:14px/1 "Segoe UI Symbol",sans-serif}
+.plus{font:400 13px/1 "Segoe UI",sans-serif;color:var(--soft)}
+@media(min-width:760px){
+ .rows .card{grid-template-columns:minmax(0,1fr) minmax(125px,19%) auto 34px}
+ .rows .card .ctx{grid-column:2;grid-row:1;justify-self:start;padding:0;font-size:14px}
+ .rows .card .comb{grid-column:3;min-width:210px}
+ .rows .card .favorite{grid-column:4}
+}
+#more{display:flex;justify-content:center;margin:29px 0 40px}#more:empty{margin:0}
+.textLink{color:var(--sub);font-size:14px;gap:8px;padding:5px 7px;border-radius:6px}.textLink:hover,footer button:hover{color:var(--accent)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0 28px;justify-content:space-between;color:var(--muted);font-size:13px}
+#back{position:fixed;right:17px;bottom:25px;box-shadow:var(--lift);background:var(--paper);color:var(--sub);border:1px solid var(--line);border-radius:50%;z-index:2}
+.empty{grid-column:1/-1;text-align:center;padding:58px 8px}.empty h3{font-size:17px;font-weight:550}.empty p{margin:7px auto 20px;color:var(--muted);font-size:14px}.empty>svg{color:var(--soft);margin:auto auto 18px}
+.secondary,.primary{font-size:14px;border-radius:7px;font-weight:500;padding:0 15px;height:38px}
+.secondary{color:var(--text);border:1px solid var(--rim)}
+.secondary:hover{background:var(--faint)}.primary{color:#fff;background:var(--blue);border:1px solid transparent}.primary:hover{background:#0e4e96}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,6px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:7px;font-size:14px;max-width:92vw;text-align:center;transition:.14s;opacity:0;pointer-events:none;box-shadow:var(--lift);z-index:10}
+#toast.show{transform:translate(-50%,0);opacity:1}dialog #toast{bottom:17px;position:absolute}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;color:inherit;background:var(--paper);width:min(810px,94vw);border:0;max-height:92dvh;border-radius:14px;box-shadow:0 18px 64px #15182b2b}
+dialog::backdrop{background:#161b234d}
+.inside{padding:28px 30px}#close{position:absolute;top:19px;right:20px}
+#dialogTitle{margin-right:37px;font-size:21px;font-weight:650}
+#contents>.ctx{margin-bottom:6px;font-size:14px}
+#contents>.comb{margin:15px 0}.inside .comb kbd{min-width:32px;height:30px;font-size:14px}
+.desc{color:var(--sub);line-height:1.75;margin:10px 0 18px}
+.note{font-size:13px;line-height:1.75;color:var(--muted);margin-top:11px}
+.pad{padding:12px;border-radius:9px;background:var(--faint);user-select:none;overflow:hidden}
+.padRow{display:flex;gap:4px;margin-top:5px}.padRow:first-child{margin:0 0 10px}
+.boardKey,.padRow>i{flex:var(--unit) 1 0;min-width:0}
+.boardKey{color:var(--sub);height:35px;display:grid;place-items:center;font:550 12px/1 "Segoe UI",sans-serif;background:var(--paper);border-radius:5px;box-shadow:0 1px 1px var(--rim);outline-offset:0}
+.boardKey.sel,.boardKey.sel:hover{color:white;background:var(--blue);box-shadow:0 1px 0 #174a84}
+button.boardKey:hover{background:var(--pale);color:var(--accent)}.boardKey:disabled{opacity:.45}.padRow>i{display:block}
+.chosen{margin-top:16px;justify-content:space-between;gap:12px}.chosen .quiet{padding:6px;flex-shrink:0}
+.footact{margin-top:22px;justify-content:flex-end;gap:10px;flex-wrap:wrap}.footact .secondary:first-child{margin-right:auto}
+.footact svg{width:17px}.tip{font-size:14px;color:var(--muted)}
+.part{gap:15px;color:var(--sub);font-size:14px;line-height:1.8;margin-top:14px;align-items:flex-start}.part strong{font-weight:620;flex:0 0 74px;color:var(--ink);white-space:nowrap}
+.sources{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 15px}.sources p{width:100%;color:var(--muted)}
+@media(max-width:1050px){
+ .wrap{width:calc(100% - 76px)}
+ #tabs{gap:clamp(15px,2.45vw,26px)}
+ .card{column-gap:10px;grid-template-columns:minmax(0,1fr) auto 26px}
+ .comb{gap:5px}.comb kbd{padding-inline:7px;min-width:25px}
+ .label{font-size:14px}
+ .actions{gap:3px}
+}
+@media(max-width:900px){
+ :root{--gut:32px}
+ .wrap{width:calc(100% - 54px)}.card{column-gap:8px}
+ #tabs{gap:17px}#tabs button{font-size:14px}
+ .comb{gap:4px}.card kbd{padding:0 6px}
+ .boardKey{font-size:10px}
+ .group h3{font-size:15px}
+}
+@media(max-width:789px){
+ #tabs button:nth-child(n+3){display:none}
+ #tabs,.bar{gap:26px}#tabs button,.category{font-size:14px}
+ .category{display:flex;cursor:pointer}
+ .toggle{display:none}
+ #results,.groupItems{grid-template-columns:1fr}
+ #results.home{row-gap:28px;padding-top:23px}
+ .label{font-size:15px}
+ .card{column-gap:15px}
+ .comb{gap:6px}.card kbd{padding:0 8px}
+ .inside{padding:23px}
+ .pad{padding:8px}.padRow{gap:3px}.boardKey{height:31px;font-size:9px}
+ .top{height:66px}h1{font-size:19px}.brandKey{width:29px;height:29px}
+ .searchbox{height:50px}
+}
+@media(max-width:600px){
+ html{scrollbar-gutter:auto}
+ .wrap{width:calc(100% - 38px)}
+ .top{height:60px}.platform{display:none}.actions{gap:1px}.actions .divider{margin:0 4px 0 2px}
+ #mine{font-size:13px;padding-inline:5px}#mine svg{margin-right:5px}.wide{display:none}
+ .actions .square{width:31px}.actions svg{width:17px;height:17px}
+ h1{font-size:18px}.brandKey{width:26px;height:26px}.brand{gap:8px}
+ .tools{padding-top:6px}.searchbox{height:47px;gap:9px;padding:0 4px 0 12px;border-radius:8px}
+ .searchbox label svg{width:19px;height:19px}#pick{font-size:13px;gap:5px;padding-inline:8px;margin-left:-5px}#pick svg{width:17px}
+ #q{font-size:14px}#slash{display:none}.searchbox .divider{margin:0;height:17px}
+ .quick{gap:1px;justify-content:space-between;padding:6px}.quick button{font-size:13px;padding:7px 5px}
+ .bar{margin-top:4px}.category{margin-left:auto}
+ #tabs button,.category{height:46px}
+ #results.home{row-gap:23px;padding-top:20px}
+ .group h3{font-size:15px;gap:7px;padding-bottom:9px}.group h3 svg{width:16px}
+ #resultsLabel:not(.unseen){padding-top:19px;font-size:15px;padding-bottom:10px}
+ .label{font-size:14px}
+ .card{min-height:48px;column-gap:9px}
+ .card .favorite{width:24px}.comb{gap:4px}.comb kbd{height:24px;padding:0 6px;min-width:23px;font-size:12px;border-radius:5px}.plus{font-size:12px}
+ .inside{padding:20px 16px}#close{right:10px;top:12px}#dialogTitle{font-size:18px}
+ .pad{padding:6px;overflow-x:auto}.padRow{gap:3px;min-width:310px}.boardKey{font-size:clamp(7px,1.75vw,10px);height:28px;white-space:nowrap;border-radius:3px}
+ .padRow:nth-child(-n+3) .boardKey:nth-last-child(-n+3){font-size:6px}
+ .desc{font-size:14px;margin-bottom:12px}.note{font-size:12px}
+ .footact{gap:6px;justify-content:space-between}.footact button{font-size:13px;padding-inline:9px;gap:5px}.footact svg{width:15px}
+ .footact .secondary:first-child{margin-right:0}.tip{font-size:13px}
+ .part{display:block;margin-top:10px}.part strong{display:block}
+ footer{font-size:12px}#back{bottom:16px;right:11px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 30px)}
+ .card{column-gap:6px;grid-template-columns:minmax(0,1fr) auto 21px}
+ .actions .divider,#saved,#pick span,.footact svg{display:none}
+ .brand{font-size:16px;gap:5px}.brandKey{width:24px}
+ .card .comb{gap:3px}.card .comb kbd{padding:0 5px;min-width:21px}
+ .actions .square{width:28px}
+ .quick button{font-size:12px;padding-inline:3px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:auto;margin:14mm}
+@media print{
+ html,body{background:white!important;color:black!important;color-scheme:light;--ink:#111;--text:#222;--sub:#333;--muted:#555;--line:#ddd;--rule:#e5e5e5;--paper:white;--key:white;--rim:#ccc}
+ .wrap{width:100%}header.top,.tools,.card .favorite,#more,footer,#back,#toast,dialog{display:none!important}
+ #resultsLabel,#resultsLabel.unseen,#resultsLabel:not(.unseen){width:auto;height:auto;position:relative;clip-path:none;padding:0 0 8pt;border:0;display:flex;font-size:14pt;align-items:baseline;gap:9pt}
+ #resultsLabel:before{content:"快捷键速查  /";font-weight:400;color:#333}
+ #results,#results.rows,#results.home{display:block;columns:2;column-gap:6mm;padding:0}
+ .catalog .group{margin:0}.catalog .groupItems{display:block}.catalog h3{break-after:avoid}.home .group{break-inside:avoid}.group h3{border-bottom:1px solid #bbb;font-size:11pt;padding:6pt 0}
+ .card,.rows .card{display:grid;grid-template-columns:1fr auto;gap:1pt 2pt;break-inside:avoid;border:0;border-bottom:1px solid #ddd;padding:5pt 0;min-height:29pt;box-shadow:none}
+ .label,.rows .label{font-size:9.5pt;grid-column:1;grid-row:1;padding:0}
+ .card .ctx,.rows .card .ctx{font-size:8pt;grid-column:1;grid-row:2;padding:0;margin:0;line-height:1.1}
+ .card .comb,.rows .card .comb{min-width:0;grid-column:2;grid-row:1/3;gap:2pt;justify-content:end}
+ .card .comb kbd{font-size:9pt;height:auto;padding:2pt 4pt;min-width:14pt;box-shadow:none;border-radius:3pt}.card .comb kbd svg{display:none}.plus{font-size:8pt}
+}</style>
+</head>
+<body>
+<header class="wrap top">
+<h1><button id="home" title="返回常用快捷键" class="brand">
+<svg class="brandKey" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1.5" y="3" width="29" height="28" rx="7" fill="currentColor"/><rect x="2" y="1.6" width="28" height="26.4" rx="6.5" fill="currentColor" stroke="var(--paper)" stroke-width="1.25"/><path d="M23 9v6.5q0 2-2 2H9m4.6-4.6L9 17.5l4.6 4.6" stroke="var(--paper)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg>快捷键速查</button></h1>
+<span class="platform">Windows</span>
+<div class="actions">
+<button id="mine" class="quiet" aria-pressed="false" title="我的收藏"><span data-i="star"></span><span class="wide">我的</span>收藏<span id="saved"></span></button>
+<span class="divider"></span>
+<button id="print" class="quiet square" title="打印当前结果" aria-label="打印当前结果" data-i="print"></button>
+<button id="theme" class="quiet square" title="切换深色模式" aria-label="切换深色模式"></button>
+<button id="help" class="quiet square" aria-label="使用说明" title="使用说明" data-i="help"></button>
+</div>
+</header>
+<main>
+<div class="tools">
+<div class="wrap">
+<div class="searchbox" role="search">
+<label for="q" data-i="search"></label>
+<input id="q" type="search" autocomplete="off" maxlength="100" placeholder="搜索操作或快捷键" aria-label="搜索操作、软件或组合键" spellcheck="false" aria-keyshortcuts="/">
+<button id="clear" class="square quiet" hidden aria-label="清空搜索" title="清空搜索 (Esc)" data-i="x"></button><kbd id="slash">/</kbd>
+<span class="divider"></span><button id="pick" class="quiet"><span data-i="keyboard"></span>按键反查</button>
+<div class="quick" hidden><button>截图</button><button>录屏</button><button>分屏</button><button>任务管理器</button><button>恢复网页</button></div>
+</div>
+<div class="bar">
+<nav aria-label="快捷键分类" id="tabs"></nav>
+<label class="category"><span id="catName">更多分类</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><select id="category" aria-label="选择分类"></select></label>
+<div class="toggle" role="group" aria-label="显示方式">
+<button class="quiet square" id="grid" title="双栏" aria-label="双栏"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" width="20" height="20" aria-hidden="true"><path d="M2 5h6m4 0h6M2 10h6m4 0h6M2 15h6m4 0h6"/></svg></button>
+<button class="quiet square" id="list" data-i="list" title="单栏" aria-label="单栏"></button>
+</div>
+</div>
+</div>
+</div>
+<section class="wrap directory" aria-labelledby="resultsLabel">
+<h2 id="resultsLabel" aria-live="polite"><span id="heading">常用快捷键</span><span id="total"></span></h2>
+<div id="results"></div>
+<div id="more"></div>
+</section>
+<footer class="wrap"><span>Windows 版</span><button id="sources">使用说明与资料来源</button></footer>
+</main>
+<button id="back" class="square" data-i="up" title="回到顶部" hidden aria-label="回到顶部"></button>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="inside"><button id="close" class="quiet square" data-i="x" aria-label="关闭" title="关闭 (Esc)"></button><div id="contents"></div></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>请用已启用 JavaScript 的浏览器打开此文件。</noscript>
+<script>
+'use strict';
+const paths={
+ keyboard:'M4 4.8h16q2 0 2 2v10.4q0 2-2 2H4q-2 0-2-2V6.8q0-2 2-2 M6 9h.15M10 9h.15M14 9h.15M18 9h.15 M6 12h.15M10 12h.15M14 12h.15M18 12h.15M8 15.4h8',
+ star:'M12 2.4 15 8.6 21.8 9.6 16.9 14.4 18 21.2 12 18 6 21.2 7.1 14.4 2.2 9.6 9 8.6Z',
+ x:'M6 6 18 18M6 18 18 6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.25Q12 12.5 12 14M12 17h.05',
+ moon:'M20.9 14a9.45 9.45 0 0 1-11-11A9.5 9.5 0 1 0 20.9 14Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+ bolt:'M13.5 2 3.7 13.5H11L10.3 22l10-12h-7.5Z',
+ up:'M5 12 12 5l7 7m-7-7v15',right:'M4 12h16m-6-6 6 6-6 6',
+ print:'M6 8V3h12v5M6 17H4q-2 0-2-2v-5q0-2 2-2h16q2 0 2 2v5q0 2-2 2h-2M6 14h12v7H6zM18 11h.1',
+ edit:'M14 5l5 5M4 15 16 3q1.5-1.5 3 0l2 2q1.4 1.5 0 3L9 20l-6 1Z',
+ folder:'M3 19V5.5Q3 4 4.5 4H10l2.5 3h7.6Q22 7 22 9v9q0 2-2 2H5q-2 0-2-1ZM3 10h19',
+ newfolder:'M2 18V6q0-2 2-2h6l3 3h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM9 13.5h6m-3-3v6',
+ globe:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z',
+ copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2',
+ paste:'M8 5H6Q4 5 4 7v12q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2M9 3h6v4H9zM8.5 12h7M8.5 16h5',
+ cut:'M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 8l12 12M8 16 20 4',
+ undo:'M4 4v7h7M4.5 10.5A9 9 0 0 1 21 16v2',
+ redo:'M20 4v7h-7m6.5-.5A9 9 0 0 0 3 16v2',
+ select:'M3 7V3h4m4 0h2m4 0h4v4m0 4v2m0 4v4h-4m-4 0h-2m-4 0H3v-4m0-4v-2m5 5 4-9 4 9M9 14h6',
+ save:'M5 3h11l5 5v11q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM8 3v6h7V3M7 21v-8h10v8',
+ new:'M4 4q0-1.5 1.5-1.5H14l6 6V20q0 1.5-1.5 1.5h-13Q4 21.5 4 20ZM14 3v6h6m-11 5h6m-3-3v6',
+ bold:'M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7Z',
+ snip:'M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3 M8 12h8m-4-4v8',
+ record:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ camera:'M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ switch:'M3 7h17l-4-4M21 17H4l4 4M20 7l-4 4M4 17l4-4',
+ desktop:'M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 17v4m-4 0h8',
+ lock:'M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3',
+ activity:'M2 12h5l3-9 4 18 3-9h5',closebox:'M3 4h18v16H3zM9 9l6 6m-6 0 6-6',
+ split:'M3 4h18v16H3zM12 4v16',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ gear:'M14 3l1 2 2 1 3-.2 1.5 3-1.6 2v2.5l1.6 2-1.5 3-3-.3-2 1-1 2h-4l-1-2-2-1-3 .3-1.5-3 1.6-2v-2.5l-1.6-2 1.5-3L7 6l2-1 1-2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ run:'M2 4h20v16H2zM6 9l3 3-3 3m6 0h5',
+ smile:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 5 8 0M9 9h.1m5.9 0h.1',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0m-7 7v4',
+ trash:'M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3m-5 4v7m4 0v-7',
+ restore:'M3 9V3h6M3 9a9.5 9.5 0 1 1 1 9M12 7v6l3 2',
+ mask:'M3 11h18M6 10l2-7 4 1 4-1 2 7M10 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m4 0a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0m-4 0q2-2 4 0',
+ bookmark:'M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4Z',
+ download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'
+};
+paths.history=paths.restore;
+function icon(i,s=20){
+ const start=`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"`;
+ if(i==='windows')return start+' fill="currentColor"><path d="M2 2H11V11H2ZM13 2H22V11H13ZM2 13H11V22H2ZM13 13H22V22H13Z"/></svg>';
+ if(['word','excel','ppt'].includes(i))return start+` fill="currentColor"><rect opacity=".36" x="7" y="1" width="16" height="22" rx="2"/><rect x="1" y="4" width="17" height="16" rx="2"/><text x="9.5" y="16" fill="white" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700">${{word:'W',excel:'X',ppt:'P'}[i]}</text></svg>`;
+ return start+` fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]||paths.keyboard}"/></svg>`;
+}
+const db=[{"id":"edit:Ctrl C","cat":"edit","k":"Ctrl C","name":"复制","hint":"先选中文字、图片或文件，再复制到剪贴板。","words":"拷贝 复制粘贴 fuzhi fz copy","ico":"copy"},{"id":"edit:Ctrl V","cat":"edit","k":"Ctrl V","name":"粘贴","hint":"把剪贴板里的内容放到光标处或当前文件夹。","words":"粘帖 黏贴 复制粘贴 贴上 zhantie niantie zt paste","ico":"paste"},{"id":"edit:Ctrl X","cat":"edit","k":"Ctrl X","name":"剪切","hint":"先选中要移动的内容，剪切后到目标位置粘贴。","words":"剪下 裁剪 移动文件 jianqie cut","ico":"cut"},{"id":"edit:Ctrl Z","cat":"edit","k":"Ctrl Z","name":"撤销","hint":"取消上一步操作。支持多次撤销的软件可以连续按。","words":"撤回 撤消 回退 后悔 恢复上一步 返回上一步 chexiao chehui undo cz","ico":"undo"},{"id":"edit:Ctrl Y","cat":"edit","k":"Ctrl Y","name":"重做","hint":"恢复刚刚撤销的操作。部分软件使用 Ctrl + Shift + Z。","words":"恢复撤销 反撤销 取消撤回 重复上一步 redo chongzuo","ico":"redo"},{"id":"edit:Ctrl A","cat":"edit","k":"Ctrl A","name":"全选","hint":"选中当前编辑区内的所有内容，或当前文件夹里的全部项目。","words":"选中所有 全部选中 全部选择 quanxuan selectall","ico":"select"},{"id":"edit:Ctrl S","cat":"edit","k":"Ctrl S","name":"保存","hint":"保存当前文件。首次保存时通常需要指定文件名和位置。","words":"存档 储存 保存文件 保存文档 baocun save bc","ico":"save"},{"id":"edit:Ctrl F","cat":"edit","k":"Ctrl F","name":"查找","hint":"在当前文档或网页中搜索文字。","words":"搜索 文档查找 查找文字 查找内容 搜索文字 chazhao sousuo find search","ico":"search"},{"id":"edit:Ctrl P","cat":"edit","k":"Ctrl P","name":"打印","hint":"在支持打印的软件中打开打印窗口，选择打印机和页码。","words":"预览 打印文件 dayin print","ico":"print"},{"id":"edit:Ctrl N","cat":"edit","k":"Ctrl N","name":"新建文档","hint":"在编辑软件中新建空白文档，具体类型由当前软件决定。","words":"新文件 xinjian new","ico":"new"},{"id":"edit:Ctrl O","cat":"edit","k":"Ctrl O","name":"打开文件","hint":"在当前软件中浏览并选择要打开的文件。","words":"打开文档 打开已有文件 dakai open","ico":"folder"},{"id":"edit:Ctrl B","cat":"edit","k":"Ctrl B","name":"加粗文字","hint":"打开或取消粗体，也可以先选中文字再操作。","words":"字体加粗 黑体 jiacu bold","ico":"bold"},{"id":"edit:Ctrl I","cat":"edit","k":"Ctrl I","name":"倾斜文字","hint":"把选中的文字设为斜体，或取消斜体。","words":"字体倾斜 xieti italic","ico":"edit"},{"id":"edit:Ctrl U","cat":"edit","k":"Ctrl U","name":"添加下划线","hint":"给选中的文字加下划线，或取消原有下划线。","words":"下滑线 字体 xiahuaxian underline","ico":"edit"},{"id":"edit:Ctrl K","cat":"edit","k":"Ctrl K","name":"插入超链接","hint":"在支持链接的编辑器中，先选中文本再输入网址。","words":"添加链接 网址 link","ico":"edit"},{"id":"edit:Ctrl Shift V","cat":"edit","k":"Ctrl Shift V","name":"粘贴纯文本","hint":"在支持此组合的应用中只粘贴文字，去除原有格式。","words":"无格式粘贴 纯文字 去格式粘贴 不带格式粘贴 纯文本粘贴","ico":"paste"},{"id":"edit:Home","cat":"edit","k":"Home","name":"移到行首","hint":"在编辑文字时，把光标移到当前行开头。","words":"行头 光标 开始","ico":"edit"},{"id":"edit:End","cat":"edit","k":"End","name":"移到行尾","hint":"在编辑文字时，把光标移到当前行末尾。","words":"光标 结束","ico":"edit"},{"id":"edit:Ctrl Home","cat":"edit","k":"Ctrl Home","name":"移到文档开头","hint":"跳到文档最前面。","words":"文首 回到开头 顶部","ico":"edit"},{"id":"edit:Ctrl End","cat":"edit","k":"Ctrl End","name":"移到文档末尾","hint":"跳到文档最后面。","words":"文末 跳到底部","ico":"edit"},{"id":"edit:Shift Home","cat":"edit","k":"Shift Home","name":"选到行首","hint":"从光标位置向左选中到本行开头。","words":"选中一行 选择行首","ico":"edit"},{"id":"edit:Shift End","cat":"edit","k":"Shift End","name":"选到行尾","hint":"从光标位置向右选中到本行结尾。","words":"选中一行 选择行尾","ico":"edit"},{"id":"edit:Ctrl Shift Home","cat":"edit","k":"Ctrl Shift Home","name":"选到文档开头","hint":"从光标位置向前选中至文档开头。","words":"选到文首","ico":"edit"},{"id":"edit:Ctrl Shift End","cat":"edit","k":"Ctrl Shift End","name":"选到文档末尾","hint":"从光标位置向后选中至文档结尾。","words":"选到文末","ico":"edit"},{"id":"edit:Ctrl ←","cat":"edit","k":"Ctrl ←","name":"向左跳一个词","hint":"把光标移到前一个词的开头。","words":"前一个单词 移动光标","ico":"edit"},{"id":"edit:Ctrl →","cat":"edit","k":"Ctrl →","name":"向右跳一个词","hint":"把光标移到后一个词的开头。","words":"下一个单词 移动光标","ico":"edit"},{"id":"edit:Ctrl Shift ←","cat":"edit","k":"Ctrl Shift ←","name":"向左逐词选择","hint":"按住 Ctrl 和 Shift，每按一次左方向键就向左多选一个词。","words":"选中单词 向前选词","ico":"edit"},{"id":"edit:Ctrl Shift →","cat":"edit","k":"Ctrl Shift →","name":"向右逐词选择","hint":"按住 Ctrl 和 Shift，每按一次右方向键就向右多选一个词。","words":"选中单词 向后选词","ico":"edit"},{"id":"edit:Ctrl Backspace","cat":"edit","k":"Ctrl Backspace","name":"删除前一个词","hint":"从光标位置向左删除一个词，分词方式取决于编辑器。","words":"删除单词 退格","ico":"edit"},{"id":"edit:Ctrl Delete","cat":"edit","k":"Ctrl Delete","name":"删除后一个词","hint":"从光标位置向右删除一个词，分词方式取决于编辑器。","words":"删除单词","ico":"edit"},{"id":"edit:Ctrl ↑","cat":"edit","k":"Ctrl ↑","name":"跳到上一段","hint":"将光标移到前一个段落的开头。","words":"段落跳转 上一段落","ico":"edit"},{"id":"edit:Ctrl ↓","cat":"edit","k":"Ctrl ↓","name":"跳到下一段","hint":"将光标移到下一个段落的开头。","words":"段落跳转 下一段落","ico":"edit"},{"id":"edit:Shift ←","cat":"edit","k":"Shift ←","name":"向左逐字选择","hint":"从光标处向前选中一个字符，按住可连续扩展选区。","words":"选中文字 选中字符","ico":"edit"},{"id":"edit:Shift →","cat":"edit","k":"Shift →","name":"向右逐字选择","hint":"从光标处向后选中一个字符，按住可连续扩展选区。","words":"选中文字 选中字符","ico":"edit"},{"id":"win:Win Shift S","cat":"win","k":"Win Shift S","name":"区域截图","hint":"拖选要截取的范围，截图会复制到剪贴板。到聊天框或文档里按 Ctrl + V 即可粘贴。","words":"截图工具 屏幕截图 截屏 屏幕截取 局部截图 局部截屏 截图截屏 截图保存 截图怎么截 jietu jieping jt screenshot snip","ico":"snip"},{"id":"win:Win PrtSc","cat":"win","k":"Win PrtSc","name":"全屏截图并保存","hint":"截取整个屏幕，图片通常保存在「图片」里的「屏幕截图」文件夹。","words":"全屏截屏 屏幕截图 自动保存 截图保存 截图在哪 jietu jieping screenshot","ico":"camera"},{"id":"win:Alt PrtSc","cat":"win","k":"Alt PrtSc","name":"当前窗口截图","hint":"仅截取正在使用的窗口，图片放入剪贴板，可直接粘贴。","words":"截屏 窗口截屏 屏幕截图 单个窗口 jietu jieping screenshot","ico":"camera"},{"id":"win:PrtSc","cat":"win","k":"PrtSc","name":"截取屏幕","hint":"根据系统设置，可能打开截图工具，或把整个屏幕复制到剪贴板。","words":"截屏 打印屏幕 屏幕截图 jietu jieping screenshot","ico":"snip"},{"id":"win:Win Shift R","cat":"win","k":"Win Shift R","name":"区域录屏","hint":"在支持此功能的 Windows 11 截图工具中，划定录制区域后点「开始」。","words":"录制屏幕 屏幕录制 视频录制 电脑录屏 录视频 luping record","ico":"record"},{"id":"win:Win Alt R","cat":"win","k":"Win Alt R","name":"录制应用窗口","hint":"用 Xbox Game Bar 开始或停止录制当前游戏或应用。需启用游戏栏，桌面和文件资源管理器不适用。","words":"游戏录屏 录屏 录视频 屏幕录制 录制屏幕 luping record","ico":"record"},{"id":"win:Win G","cat":"win","k":"Win G","name":"打开游戏栏","hint":"打开 Xbox Game Bar，查看捕获、音频等游戏工具。","words":"录屏 游戏模式 xbox","ico":"windows"},{"id":"win:Win V","cat":"win","k":"Win V","name":"剪贴板历史","hint":"查看最近复制的多条内容，点一条即可粘贴。第一次使用时按提示开启历史记录。","words":"剪切板 粘贴板 复制记录 历史粘贴 查看复制 粘贴历史 剪贴板历史记录 jiantieban jianqieban clipboard","ico":"paste"},{"id":"win:Alt Tab","cat":"win","k":"Alt Tab","name":"切换窗口","hint":"按住 Alt，反复按 Tab 选择要切换的窗口，松开 Alt 即可切换。","words":"切屏 切换程序 切换应用 窗口切换 切换软件 切换页面 切换任务 切换界面 qiehuan qieping switch","ico":"switch"},{"id":"win:Win D","cat":"win","k":"Win D","name":"显示桌面","hint":"临时收起窗口，再按一次还原。","words":"回桌面 回到桌面 返回桌面 一键桌面 切换到桌面 隐藏窗口 老板键 最小化所有窗口 zhuomian desktop","ico":"desktop"},{"id":"win:Win L","cat":"win","k":"Win L","name":"锁定电脑","hint":"立即锁屏，正在运行的程序会保持打开。","words":"锁屏 锁电脑 锁定屏幕 锁定桌面 锁机 一键锁屏 suoping lock","ico":"lock"},{"id":"win:Ctrl Shift Esc","cat":"win","k":"Ctrl Shift Esc","name":"任务管理器","hint":"直接打开任务管理器，可查看进程和资源占用。结束任务前先确认是否有未保存的内容。","words":"打开任务管理器 进程管理器 强制关闭 结束进程 结束任务 卡死 任务栏管理器 renwuguanliqi taskmanager","ico":"activity"},{"id":"win:Alt F4","cat":"win","k":"Alt F4","name":"关闭当前窗口","hint":"关闭正在使用的窗口。在桌面获得焦点时按下，会打开关机选项。","words":"关窗口 关闭窗口 关闭程序 退出程序 退出应用 关机 关闭应用 退出软件 关闭软件 关闭页面 guanbi guanji close","ico":"closebox"},{"id":"win:Win ←","cat":"win","k":"Win ←","name":"向左分屏","hint":"把当前窗口贴到屏幕左侧，再选一个窗口放在右边。","words":"分屏 左右分屏 靠左 窗口贴靠 并排 左半屏 fenping snap","ico":"split"},{"id":"win:Win →","cat":"win","k":"Win →","name":"向右分屏","hint":"把当前窗口贴到屏幕右侧，再选一个窗口放在左边。","words":"分屏 左右分屏 靠右 窗口贴靠 并排 右半屏 fenping snap","ico":"split"},{"id":"win:Win Z","cat":"win","k":"Win Z","name":"选择分屏布局","hint":"在 Windows 11 中打开贴靠布局，为当前窗口选择位置。","words":"多窗口 排列窗口 分屏 窗口布局 fenping","ico":"split"},{"id":"win:Win ↑","cat":"win","k":"Win ↑","name":"最大化窗口","hint":"将普通窗口最大化，已贴靠的窗口可能先调整贴靠位置。","words":"放大窗口 窗口最大化 窗口全屏","ico":"expand"},{"id":"win:Win ↓","cat":"win","k":"Win ↓","name":"还原或最小化窗口","hint":"最大化的窗口先还原，再按一次可最小化。已贴靠的窗口行为可能不同。","words":"缩小窗口 窗口最小化 收起窗口 最小化当前窗口","ico":"desktop"},{"id":"win:Win M","cat":"win","k":"Win M","name":"最小化全部窗口","hint":"收起所有可最小化的窗口，可用 Win + Shift + M 还原。","words":"全部最小化 最小化所有窗口 显示桌面","ico":"desktop"},{"id":"win:Win Shift M","cat":"win","k":"Win Shift M","name":"还原最小化的窗口","hint":"恢复之前通过 Win + M 收起的窗口。","words":"恢复窗口","ico":"windows"},{"id":"win:Win Home","cat":"win","k":"Win Home","name":"只保留当前窗口","hint":"最小化其他窗口，再按一次恢复。","words":"隐藏其他窗口","ico":"windows"},{"id":"win:Win Shift ←","cat":"win","k":"Win Shift ←","name":"窗口移到左侧屏幕","hint":"连接多台显示器时，把当前窗口移到左边的显示器。","words":"双屏 多屏 跨屏 切换显示器 副屏","ico":"windows"},{"id":"win:Win Shift →","cat":"win","k":"Win Shift →","name":"窗口移到右侧屏幕","hint":"连接多台显示器时，把当前窗口移到右边的显示器。","words":"双屏 多屏 跨屏 切换显示器 副屏","ico":"windows"},{"id":"win:Win P","cat":"win","k":"Win P","name":"切换投影模式","hint":"选择仅电脑屏幕、复制、扩展或仅第二屏幕。","words":"投屏 双屏 扩展屏 幻灯片 投影仪 外接显示器 第二屏幕 touping","ico":"desktop"},{"id":"win:Win K","cat":"win","k":"Win K","name":"连接无线显示器","hint":"打开投放面板，查找可用的无线显示设备。","words":"无线投屏 连接电视 镜像","ico":"desktop"},{"id":"win:Win Tab","cat":"win","k":"Win Tab","name":"任务视图","hint":"查看所有打开的窗口和虚拟桌面。","words":"多桌面 查看窗口 所有任务","ico":"switch"},{"id":"win:Win Ctrl D","cat":"win","k":"Win Ctrl D","name":"新建虚拟桌面","hint":"创建一个新的虚拟桌面并切换过去。","words":"新建桌面 添加桌面 多桌面","ico":"desktop"},{"id":"win:Win Ctrl ←","cat":"win","k":"Win Ctrl ←","name":"切到左侧虚拟桌面","hint":"切换到左边的虚拟桌面，需要已有多个桌面。","words":"切换桌面 上一个桌面 多桌面","ico":"desktop"},{"id":"win:Win Ctrl →","cat":"win","k":"Win Ctrl →","name":"切到右侧虚拟桌面","hint":"切换到右边的虚拟桌面，需要已有多个桌面。","words":"切换桌面 下一个桌面 多桌面","ico":"desktop"},{"id":"win:Win Ctrl F4","cat":"win","k":"Win Ctrl F4","name":"关闭虚拟桌面","hint":"关闭当前虚拟桌面，其中的窗口会移到其他桌面。","words":"删除桌面 多桌面","ico":"desktop"},{"id":"win:Win I","cat":"win","k":"Win I","name":"打开设置","hint":"进入 Windows 设置，可调整网络、显示、声音等选项。","words":"系统设置 电脑设置 shezhi settings","ico":"gear"},{"id":"win:Win R","cat":"win","k":"Win R","name":"打开运行窗口","hint":"输入程序名或文件夹路径，按 Enter 打开。","words":"运行命令 运行框 运行对话框 yunxing run","ico":"run"},{"id":"win:Win S","cat":"win","k":"Win S","name":"系统搜索","hint":"从 Windows 搜索应用、设置和文件。","words":"查找软件 搜索文件 打开搜索 sousuo search","ico":"search"},{"id":"win:Win Space","cat":"win","k":"Win Space","name":"切换输入法","hint":"按住 Win 再按空格，在已安装的输入语言和键盘布局之间切换。","words":"输入法切换 切换语言 切换中英文 英文 中文 shurufa","ico":"globe"},{"id":"win:Win .","cat":"win","k":"Win .","name":"打开表情面板","hint":"把光标放到输入框后按下，选择要插入的表情或符号。","words":"表情包 表情符号 emoji 颜文字 特殊字符 biaoqing","ico":"smile"},{"id":"win:Win ;","cat":"win","k":"Win ;","name":"输入表情符号","hint":"使用分号键也能唤出表情和符号选择面板。","words":"表情包 表情符号 emoji 特殊字符 biaoqing","ico":"smile"},{"id":"win:Win H","cat":"win","k":"Win H","name":"语音输入","hint":"先点到文本框里再启动听写。需要麦克风和网络连接。","words":"语音转文字 语音打字 语音识别 听写 yuyin","ico":"mic"},{"id":"win:Win","cat":"win","k":"Win","name":"开始菜单","hint":"打开或收起「开始」菜单。","words":"开始栏 开始按钮","ico":"windows"},{"id":"win:Win X","cat":"win","k":"Win X","name":"快捷链接菜单","hint":"打开与右键单击「开始」按钮相同的菜单。","words":"高级用户菜单 设备管理器 电源菜单","ico":"windows"},{"id":"win:Win A","cat":"win","k":"Win A","name":"快速设置","hint":"Windows 11 打开快速设置，Windows 10 打开操作中心。","words":"操作中心 无线网络 音量 蓝牙 亮度","ico":"windows"},{"id":"win:Win N","cat":"win","k":"Win N","name":"通知与日历","hint":"在 Windows 11 中查看通知中心和日历。","words":"通知栏 日期 消息 日历","ico":"windows"},{"id":"win:Win U","cat":"win","k":"Win U","name":"辅助功能设置","hint":"打开辅助功能设置，调整字体、对比度等。","words":"无障碍 轻松使用","ico":"windows"},{"id":"win:Win +","cat":"win","k":"Win +","name":"放大镜放大","hint":"打开放大镜并放大画面。可用主键盘上与等号共用的加号键。","words":"屏幕放大 放大屏幕 放大镜 加号","ico":"search"},{"id":"win:Win -","cat":"win","k":"Win -","name":"放大镜缩小","hint":"使用放大镜时，降低屏幕的放大倍数。","words":"屏幕缩小 缩小屏幕 减号","ico":"search"},{"id":"win:Win Esc","cat":"win","k":"Win Esc","name":"关闭放大镜","hint":"结束放大镜，恢复正常显示。","words":"退出放大镜","ico":"windows"},{"id":"win:Ctrl Alt Delete","cat":"win","k":"Ctrl Alt Delete","name":"安全选项","hint":"进入可锁定、切换用户、注销或访问任务管理器的系统界面。","words":"安全界面 安全屏幕 退出登录 卡死","ico":"windows"},{"id":"win:Alt Space","cat":"win","k":"Alt Space","name":"窗口菜单","hint":"打开当前窗口的系统菜单，可移动窗口或调整大小。","words":"移动窗口 系统菜单","ico":"windows"},{"id":"win:Ctrl Alt Tab","cat":"win","k":"Ctrl Alt Tab","name":"选择要切换的窗口","hint":"松开组合键后，仍可用方向键选择窗口，按 Enter 确认。","words":"窗口切换 选择窗口","ico":"switch"},{"id":"win:Esc","cat":"win","k":"Esc","name":"取消或退出","hint":"关闭当前对话框、取消正在进行的操作，具体行为由软件决定。","words":"退出键 取消操作 escape","ico":"windows"},{"id":"file:Win E","cat":"file","k":"Win E","name":"打开资源管理器","hint":"从任意窗口直接打开文件资源管理器。","words":"我的电脑 打开我的电脑 打开文件夹 此电脑 文件管理器 电脑文件 文件管理 打开文件资源管理器 explorer","ico":"folder"},{"id":"file:Ctrl Shift N","cat":"file","k":"Ctrl Shift N","name":"新建文件夹","hint":"在桌面或当前文件夹下创建文件夹，输入名称后按 Enter。","words":"创建文件夹 新建文件夹 快速建文件夹 建文件 新建文件夹快捷键 xinjian wenjianjia newfolder","ico":"newfolder"},{"id":"file:F2","cat":"file","k":"F2","name":"重命名文件","hint":"选中文件或文件夹再按 F2，改好名字后按 Enter 确认。","words":"重命名 改名 修改文件名 文件改名 更名 chongmingming rename","ico":"edit"},{"id":"file:Alt Enter","cat":"file","k":"Alt Enter","name":"查看属性","hint":"先选中文件、文件夹或驱动器，再查看大小、位置等属性。","words":"文件属性 文件大小","ico":"folder"},{"id":"file:Alt ↑","cat":"file","k":"Alt ↑","name":"返回上级文件夹","hint":"进入当前文件夹的父目录。","words":"上一级 上一层 返回上层 上级目录","ico":"folder"},{"id":"file:Alt ←","cat":"file","k":"Alt ←","name":"返回上一位置","hint":"回到刚刚浏览的上一个文件夹。","words":"后退 上一页","ico":"folder"},{"id":"file:Alt →","cat":"file","k":"Alt →","name":"前进到下一位置","hint":"后退之后，重新进入下一个浏览位置。","words":"下一页 前进","ico":"folder"},{"id":"file:Ctrl L","cat":"file","k":"Ctrl L","name":"选中路径","hint":"把焦点移到地址栏，可输入路径或按 Ctrl + C 复制当前路径。","words":"复制路径 地址栏 文件夹路径","ico":"folder"},{"id":"file:Ctrl F","cat":"file","k":"Ctrl F","name":"搜索当前文件夹","hint":"定位到搜索框，输入要查找的文件名。","words":"查找文件 找文件 搜索文件","ico":"search"},{"id":"file:Ctrl N","cat":"file","k":"Ctrl N","name":"新开文件窗口","hint":"另外打开一个文件资源管理器窗口。","words":"新建窗口 新窗口","ico":"folder"},{"id":"file:Ctrl T","cat":"file","k":"Ctrl T","name":"新建文件标签页","hint":"在支持标签页的 Windows 11 文件资源管理器中打开新标签页。","words":"新建选项卡","ico":"folder"},{"id":"file:Ctrl W","cat":"file","k":"Ctrl W","name":"关闭文件标签页","hint":"关闭当前标签页。如果只剩一个标签页，则关闭窗口。","words":"关闭文件夹 关闭窗口","ico":"folder"},{"id":"file:Ctrl Tab","cat":"file","k":"Ctrl Tab","name":"切换文件标签页","hint":"在支持标签页的 Windows 11 文件资源管理器中移到下一页。","words":"下一个标签页","ico":"folder"},{"id":"file:Alt P","cat":"file","k":"Alt P","name":"切换预览窗格","hint":"显示或隐藏预览栏，可预览部分格式的文件。","words":"文件预览 预览文件 关闭预览","ico":"folder"},{"id":"file:Alt Shift P","cat":"file","k":"Alt Shift P","name":"切换详细信息窗格","hint":"显示或隐藏文件的详细信息面板。","words":"详细资料","ico":"folder"},{"id":"file:F5","cat":"file","k":"F5","name":"刷新文件列表","hint":"更新当前窗口显示的文件和文件夹。","words":"刷新桌面 刷新页面 shuaxin","ico":"redo"},{"id":"file:Shift F10","cat":"file","k":"Shift F10","name":"打开右键菜单","hint":"先选中项目，再打开它的上下文菜单。","words":"鼠标右键 更多选项","ico":"folder"},{"id":"file:Delete","cat":"file","k":"Delete","name":"删除到回收站","hint":"删除选中的项目。本地磁盘通常可从回收站还原，网络位置或移动设备可能直接删除。","words":"删除文件 回收站 del","ico":"trash"},{"id":"file:Shift Delete","cat":"file","k":"Shift Delete","name":"永久删除文件","hint":"跳过回收站删除选中项。请先确认文件不再需要。","words":"彻底删除 强制删除 不进回收站 直接删除","ico":"trash"},{"id":"web:Ctrl Shift T","cat":"web","k":"Ctrl Shift T","name":"恢复关闭的标签页","hint":"按关闭顺序逐个找回最近关掉的网页。无痕窗口通常不保留记录。","words":"恢复网页 撤销关闭 恢复标签页 恢复页面 误关网页 重新打开 还原网页 打开上一个关闭的网页 找回网页 关闭的页面","ico":"restore"},{"id":"web:Ctrl T","cat":"web","k":"Ctrl T","name":"新建标签页","hint":"在当前浏览器窗口打开新标签。","words":"新标签 新建网页 打开新网页 新建选项卡","ico":"new"},{"id":"web:Ctrl W","cat":"web","k":"Ctrl W","name":"关闭当前标签页","hint":"关闭正在看的网页，关闭最后一页时可能会一起关闭窗口。","words":"关闭网页 关闭页面 关闭标签 关闭选项卡 关网页","ico":"closebox"},{"id":"web:Ctrl Shift N","cat":"web","k":"Ctrl Shift N","name":"打开无痕窗口","hint":"Chrome 打开无痕窗口，Edge 打开 InPrivate 窗口。","words":"隐私浏览 隐身模式 无痕模式 无痕浏览 私密窗口 wuhen","ico":"mask"},{"id":"web:Ctrl Tab","cat":"web","k":"Ctrl Tab","name":"下一个标签页","hint":"在同一窗口中向后切换标签页。","words":"切换标签页 切换网页 切换页面 切换选项卡","ico":"switch"},{"id":"web:Ctrl Shift Tab","cat":"web","k":"Ctrl Shift Tab","name":"上一个标签页","hint":"在同一窗口中向前切换标签页。","words":"切换标签页 切换网页 切换页面 切换选项卡","ico":"switch"},{"id":"web:Ctrl 1","cat":"web","k":"Ctrl 1","name":"切到第一个标签页","hint":"主键盘数字 1 至 8 可按顺序切换到对应的标签页。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 2","cat":"web","k":"Ctrl 2","name":"切到第二个标签页","hint":"切换到当前窗口从左往右数第二个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 3","cat":"web","k":"Ctrl 3","name":"切到第三个标签页","hint":"切换到当前窗口从左往右数第三个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 4","cat":"web","k":"Ctrl 4","name":"切到第四个标签页","hint":"切换到当前窗口从左往右数第四个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 5","cat":"web","k":"Ctrl 5","name":"切到第五个标签页","hint":"切换到当前窗口从左往右数第五个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 6","cat":"web","k":"Ctrl 6","name":"切到第六个标签页","hint":"切换到当前窗口从左往右数第六个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 7","cat":"web","k":"Ctrl 7","name":"切到第七个标签页","hint":"切换到当前窗口从左往右数第七个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 8","cat":"web","k":"Ctrl 8","name":"切到第八个标签页","hint":"切换到当前窗口从左往右数第八个标签。","words":"指定标签页 切换标签页","ico":"globe"},{"id":"web:Ctrl 9","cat":"web","k":"Ctrl 9","name":"切到最后一个标签页","hint":"直接查看最右侧的标签页。","words":"切换标签页","ico":"globe"},{"id":"web:Ctrl N","cat":"web","k":"Ctrl N","name":"新建浏览器窗口","hint":"单独打开一个普通窗口。","words":"新窗口","ico":"globe"},{"id":"web:Ctrl Shift W","cat":"web","k":"Ctrl Shift W","name":"关闭整个窗口","hint":"关闭当前浏览器窗口中的所有标签页，注意保存未提交的内容。","words":"关闭所有标签页 关闭浏览器","ico":"globe"},{"id":"web:Ctrl L","cat":"web","k":"Ctrl L","name":"选中网址","hint":"定位到地址栏，可直接输入新网址或按 Ctrl + C 复制。","words":"地址栏 复制链接 复制网址 url","ico":"globe"},{"id":"web:Alt ←","cat":"web","k":"Alt ←","name":"返回上一页","hint":"退回当前标签页之前访问的网页。","words":"后退 返回上页 返回网页","ico":"globe"},{"id":"web:Alt →","cat":"web","k":"Alt →","name":"前进到下一页","hint":"后退后再次访问下一页。","words":"前进 返回下一页","ico":"globe"},{"id":"web:F5","cat":"web","k":"F5","name":"刷新网页","hint":"重新加载当前页面，也可以按 Ctrl + R。","words":"刷新页面 重新加载 shuaxin reload","ico":"redo"},{"id":"web:Ctrl R","cat":"web","k":"Ctrl R","name":"重新加载网页","hint":"刷新当前标签页，与 F5 的作用相同。","words":"刷新页面 刷新网页 reload","ico":"redo"},{"id":"web:Ctrl Shift R","cat":"web","k":"Ctrl Shift R","name":"强制刷新网页","hint":"忽略缓存重新加载当前网页。部分网页的临时输入可能丢失。","words":"硬刷新 清缓存刷新 不用缓存 强刷 强制刷新页面","ico":"redo"},{"id":"web:F11","cat":"web","k":"F11","name":"切换全屏","hint":"进入浏览器全屏模式，再按一次退出。","words":"全屏显示 退出全屏 网页全屏 最大化 quanping fullscreen","ico":"expand"},{"id":"web:Ctrl +","cat":"web","k":"Ctrl +","name":"放大网页","hint":"提高当前页面缩放比例，可使用字母区上方的加号键。","words":"页面放大 放大字体 页面缩放 加号","ico":"globe"},{"id":"web:Ctrl -","cat":"web","k":"Ctrl -","name":"缩小网页","hint":"降低当前页面缩放比例。","words":"页面缩小 缩小字体 页面缩放 减号","ico":"globe"},{"id":"web:Ctrl 0","cat":"web","k":"Ctrl 0","name":"还原网页缩放","hint":"将页面缩放恢复到默认比例，使用数字 0。","words":"恢复原始大小 还原大小 重置缩放","ico":"globe"},{"id":"web:Ctrl D","cat":"web","k":"Ctrl D","name":"收藏当前网页","hint":"将当前网页加入书签或收藏夹。","words":"添加书签 网页收藏 收藏网页 收藏夹 shoucang bookmark","ico":"bookmark"},{"id":"web:Ctrl Shift B","cat":"web","k":"Ctrl Shift B","name":"显示或隐藏书签栏","hint":"切换书签栏或收藏夹栏的显示状态。","words":"显示收藏夹 隐藏收藏栏","ico":"bookmark"},{"id":"web:Ctrl H","cat":"web","k":"Ctrl H","name":"查看浏览历史","hint":"打开历史记录，查看之前访问的网页。","words":"浏览记录 历史记录 网页历史 history","ico":"history"},{"id":"web:Ctrl J","cat":"web","k":"Ctrl J","name":"查看下载记录","hint":"打开下载列表，查看任务进度和已下载的文件。","words":"下载管理 下载内容 下载列表 xiazai download","ico":"download"},{"id":"web:Ctrl Shift Delete","cat":"web","k":"Ctrl Shift Delete","name":"清除浏览数据选项","hint":"打开清理窗口。选择时间范围和要清理的内容后，仍需手动确认。","words":"清除缓存 清理缓存 清空历史记录 清除历史 清理浏览记录 cookie","ico":"globe"},{"id":"web:Ctrl F","cat":"web","k":"Ctrl F","name":"页内查找","hint":"在当前网页搜索文字，按 Enter 可跳到下一个匹配项。","words":"查找内容 网页搜索 页面查找","ico":"search"},{"id":"web:Ctrl P","cat":"web","k":"Ctrl P","name":"打印网页","hint":"打开打印预览，可选择打印机或另存为 PDF。","words":"导出pdf 打印页面 网页转pdf","ico":"print"},{"id":"web:Ctrl S","cat":"web","k":"Ctrl S","name":"保存网页","hint":"选择文件夹和格式，保存当前页面。","words":"网页另存为 下载网页","ico":"save"},{"id":"web:Home","cat":"web","k":"Home","name":"回到网页顶部","hint":"在网页正文区域按下，跳到页面最上方。","words":"回到顶部 页首","ico":"globe"},{"id":"web:End","cat":"web","k":"End","name":"跳到网页底部","hint":"在网页正文区域按下，跳到页面最下方。","words":"页面底部 页尾","ico":"globe"},{"id":"word:Ctrl H","cat":"word","k":"Ctrl H","name":"查找和替换","hint":"输入要查找的文字和替换内容，再选择逐个替换或全部替换。","words":"查找替换 批量替换 替换文字 tihuan replace","ico":"word"},{"id":"word:Ctrl Enter","cat":"word","k":"Ctrl Enter","name":"插入分页符","hint":"让光标后的内容从新一页开始。","words":"换页 另起一页 新建一页 分页 添加新页","ico":"word"},{"id":"word:Shift Enter","cat":"word","k":"Shift Enter","name":"段内换行","hint":"另起一行并保留在同一段落内。","words":"强制换行 软回车 手动换行符 huanhang","ico":"word"},{"id":"word:F12","cat":"word","k":"F12","name":"另存为","hint":"选择新的文件名、格式或保存位置。","words":"另存文件 保存副本","ico":"save"},{"id":"word:Ctrl G","cat":"word","k":"Ctrl G","name":"跳转到指定页","hint":"打开「定位」，输入要跳转的页码。","words":"转到 定位页码","ico":"word"},{"id":"word:Ctrl E","cat":"word","k":"Ctrl E","name":"段落居中","hint":"让当前段落或所选段落居中对齐。","words":"文字居中 水平居中 居中对齐","ico":"word"},{"id":"word:Ctrl L","cat":"word","k":"Ctrl L","name":"段落左对齐","hint":"将段落贴齐左边距。","words":"靠左 向左对齐","ico":"word"},{"id":"word:Ctrl R","cat":"word","k":"Ctrl R","name":"段落右对齐","hint":"将段落贴齐右边距。","words":"靠右 向右对齐","ico":"word"},{"id":"word:Ctrl J","cat":"word","k":"Ctrl J","name":"段落两端对齐","hint":"调整文字间距，让段落的左右边缘都对齐。","words":"左右对齐","ico":"word"},{"id":"word:Ctrl 1","cat":"word","k":"Ctrl 1","name":"单倍行距","hint":"应用到光标所在段落或所有选中段落。","words":"一倍行距","ico":"word"},{"id":"word:Ctrl 5","cat":"word","k":"Ctrl 5","name":"1.5 倍行距","hint":"将当前段落或所选段落改为一倍半行距。","words":"一点五倍行距","ico":"word"},{"id":"word:Ctrl 2","cat":"word","k":"Ctrl 2","name":"双倍行距","hint":"给当前段落或所选段落设置两倍行距。","words":"二倍行距 两倍行距","ico":"word"},{"id":"word:Ctrl M","cat":"word","k":"Ctrl M","name":"增加段落缩进","hint":"把整个段落向右缩进一级。","words":"左缩进","ico":"word"},{"id":"word:Ctrl Q","cat":"word","k":"Ctrl Q","name":"清除段落格式","hint":"恢复段落样式本身定义的对齐、缩进及间距。","words":"去除格式 清除格式","ico":"word"},{"id":"word:Ctrl D","cat":"word","k":"Ctrl D","name":"打开字体设置","hint":"调整字体、字号、效果和字符间距。","words":"字体对话框 字体大小","ico":"word"},{"id":"word:Ctrl Space","cat":"word","k":"Ctrl Space","name":"清除字符格式","hint":"选中文字后移除手动设置的字符格式。若输入法占用组合键，可先切换英文键盘布局。","words":"清除格式 取消格式 清除字体格式","ico":"word"},{"id":"word:Ctrl Shift L","cat":"word","k":"Ctrl Shift L","name":"添加项目符号","hint":"将当前段落或所选段落设为项目符号列表。","words":"无序列表 圆点","ico":"word"},{"id":"word:Ctrl Shift N","cat":"word","k":"Ctrl Shift N","name":"应用正文样式","hint":"将所选段落改为普通正文样式。","words":"普通样式 正文","ico":"word"},{"id":"word:Ctrl Alt 1","cat":"word","k":"Ctrl Alt 1","name":"设为一级标题","hint":"对当前段落应用「标题 1」样式。","words":"标题1 大标题","ico":"word"},{"id":"word:Ctrl Alt 2","cat":"word","k":"Ctrl Alt 2","name":"设为二级标题","hint":"对当前段落应用「标题 2」样式。","words":"标题2","ico":"word"},{"id":"word:Ctrl Alt 3","cat":"word","k":"Ctrl Alt 3","name":"设为三级标题","hint":"对当前段落应用「标题 3」样式。","words":"标题3","ico":"word"},{"id":"word:Shift F3","cat":"word","k":"Shift F3","name":"切换英文大小写","hint":"选中英文文字，在小写、大写和首字母大写间切换。","words":"转换大小写 英文字母","ico":"word"},{"id":"word:Ctrl Shift 8","cat":"word","k":"Ctrl Shift 8","name":"显示或隐藏编辑标记","hint":"切换段落标记、空格等非打印字符。使用主键盘数字 8。","words":"隐藏回车符 显示段落标记 格式标记 换行符","ico":"word"},{"id":"word:Ctrl Alt M","cat":"word","k":"Ctrl Alt M","name":"插入批注","hint":"先选中文本，再为这段文字添加批注。","words":"评论 注释 添加批注","ico":"word"},{"id":"word:Ctrl Shift E","cat":"word","k":"Ctrl Shift E","name":"切换修订模式","hint":"开启或停止记录对文档的修改。","words":"跟踪更改 修订痕迹","ico":"word"},{"id":"word:Ctrl Alt F","cat":"word","k":"Ctrl Alt F","name":"插入脚注","hint":"在当前位置添加脚注编号并转到页底填写说明。","words":"引用 注脚","ico":"word"},{"id":"word:F7","cat":"word","k":"F7","name":"检查拼写和语法","hint":"打开校对或编辑器，具体选项与语言和版本有关。","words":"拼写检查 错别字 语法检查 审阅","ico":"word"},{"id":"excel:Alt =","cat":"excel","k":"Alt =","name":"自动求和","hint":"在数据下方或右侧的空白单元格中按下，确认 SUM 范围后按 Enter。","words":"快速求和 加总 合计 自动计算 总和 qiuhe sum","ico":"excel"},{"id":"excel:Ctrl Shift L","cat":"excel","k":"Ctrl Shift L","name":"开启或关闭筛选","hint":"先点数据区域里的单元格，再切换表头的筛选箭头。","words":"自动筛选 数据筛选 取消筛选 shaixuan filter","ico":"excel"},{"id":"excel:Alt Enter","cat":"excel","k":"Alt Enter","name":"单元格内换行","hint":"编辑单元格时，在想分行的位置按下。","words":"换行 单元格换行 表格换行 强制换行 另起一行 huanhang","ico":"excel"},{"id":"excel:F2","cat":"excel","k":"F2","name":"编辑当前单元格","hint":"将光标放入当前单元格或编辑栏，直接修改原内容。","words":"修改单元格","ico":"excel"},{"id":"excel:Ctrl 1","cat":"excel","k":"Ctrl 1","name":"设置单元格格式","hint":"打开格式窗口，设置数字、边框、对齐或填充。","words":"单元格设置 数字格式","ico":"excel"},{"id":"excel:Ctrl D","cat":"excel","k":"Ctrl D","name":"向下填充","hint":"选中源单元格及其下方的目标区域，把最上面一行向下复制。","words":"下拉填充 批量复制 向下复制","ico":"excel"},{"id":"excel:Ctrl E","cat":"excel","k":"Ctrl E","name":"快速填充","hint":"先在相邻列给出一个示例，让 Excel 按识别出的规律补齐内容。","words":"闪电填充 智能填充 自动填充 拆分 提取","ico":"excel"},{"id":"excel:Ctrl Enter","cat":"excel","k":"Ctrl Enter","name":"批量填入相同内容","hint":"选中多个单元格并输入内容，再按组合键同时填入。","words":"同时输入 批量填充","ico":"excel"},{"id":"excel:Ctrl Alt V","cat":"excel","k":"Ctrl Alt V","name":"选择性粘贴","hint":"先复制，打开选择性粘贴对话框后可选择数值、公式等。","words":"粘贴数值 仅粘贴值","ico":"excel"},{"id":"excel:Ctrl ;","cat":"excel","k":"Ctrl ;","name":"输入当前日期","hint":"填入今天的日期，之后不会自动更新。","words":"插入日期 今天日期 现在日期 分号 riqi","ico":"excel"},{"id":"excel:Ctrl Shift ;","cat":"excel","k":"Ctrl Shift ;","name":"输入当前时间","hint":"使用主键盘上分号和冒号共用的键，时间不会自动更新。","words":"插入时间 现在时间 冒号 shijian","ico":"excel"},{"id":"excel:Ctrl T","cat":"excel","k":"Ctrl T","name":"创建表格","hint":"选中数据区域后创建带表头和筛选按钮的 Excel 表。","words":"超级表 创建表","ico":"excel"},{"id":"excel:Shift F11","cat":"excel","k":"Shift F11","name":"插入工作表","hint":"在当前工作簿中添加一张新的工作表。","words":"新建表格 新建工作表 新建sheet","ico":"excel"},{"id":"excel:Ctrl PgDn","cat":"excel","k":"Ctrl PgDn","name":"下一个工作表","hint":"切换到右边的工作表标签。","words":"切换工作表 切换表格 切换sheet","ico":"excel"},{"id":"excel:Ctrl PgUp","cat":"excel","k":"Ctrl PgUp","name":"上一个工作表","hint":"切换到左边的工作表标签。","words":"切换工作表 切换表格 切换sheet","ico":"excel"},{"id":"excel:Shift Space","cat":"excel","k":"Shift Space","name":"选中整行","hint":"在非编辑状态下，选中当前单元格所在行。","words":"选择整行 全选行","ico":"excel"},{"id":"excel:Ctrl Space","cat":"excel","k":"Ctrl Space","name":"选中整列","hint":"在非编辑状态下选择当前列。若输入法占用此组合，可先切换为英文键盘布局。","words":"选择整列 全选列","ico":"excel"},{"id":"excel:Ctrl Shift +","cat":"excel","k":"Ctrl Shift +","name":"插入行或列","hint":"先选整行或整列，再按组合键。只选单元格时会弹出插入选项。","words":"插入行 插入列 新增一行 加号","ico":"excel"},{"id":"excel:Ctrl -","cat":"excel","k":"Ctrl -","name":"删除行或列","hint":"先选整行或整列，再按组合键。只选单元格时会弹出删除选项。","words":"删除行 删除列 减号","ico":"excel"},{"id":"excel:Ctrl 5","cat":"excel","k":"Ctrl 5","name":"切换删除线","hint":"在选中单元格中添加或去掉文字中间的横线。","words":"划掉文字","ico":"excel"},{"id":"excel:Ctrl Shift 5","cat":"excel","k":"Ctrl Shift 5","name":"应用百分比格式","hint":"将选中区域显示为不带小数的百分比，使用主键盘上的 5。","words":"百分号 百分数","ico":"excel"},{"id":"excel:Ctrl Home","cat":"excel","k":"Ctrl Home","name":"回到表格开头","hint":"移到工作表的起始位置。","words":"首个单元格 A1","ico":"excel"},{"id":"excel:Ctrl End","cat":"excel","k":"Ctrl End","name":"定位最后使用的格子","hint":"跳到已使用区域的右下角，该位置也可能只有格式。","words":"最后一个单元格 表格末尾","ico":"excel"},{"id":"excel:Ctrl ↓","cat":"excel","k":"Ctrl ↓","name":"跳到数据区域下边缘","hint":"按当前列的连续数据移动，遇到空行时可能停下。其他方向键同理。","words":"跳到最后一行 快速移动 数据末尾","ico":"excel"},{"id":"excel:Ctrl ↑","cat":"excel","k":"Ctrl ↑","name":"跳到数据区域上边缘","hint":"从当前单元格沿列向上移动，直到当前连续数据的边缘。","words":"跳到第一行 快速移动","ico":"excel"},{"id":"excel:Ctrl →","cat":"excel","k":"Ctrl →","name":"跳到数据区域右边缘","hint":"从当前单元格沿行向右移动，直到当前连续数据的边缘。","words":"跳到最后一列 快速移动","ico":"excel"},{"id":"excel:Ctrl ←","cat":"excel","k":"Ctrl ←","name":"跳到数据区域左边缘","hint":"从当前单元格沿行向左移动，直到当前连续数据的边缘。","words":"跳到第一列 快速移动","ico":"excel"},{"id":"excel:Ctrl Shift ↓","cat":"excel","k":"Ctrl Shift ↓","name":"向下选中连续数据","hint":"从当前单元格向下扩展选区，遇到空白可能停下。其他方向键同理。","words":"选到最后一行 选中一列 快速选择","ico":"excel"},{"id":"excel:F4","cat":"excel","k":"F4","name":"切换绝对引用","hint":"编辑公式时先定位到单元格引用，在 A1、$A$1、A$1 和 $A1 间切换。","words":"锁定单元格 相对引用 混合引用 固定引用 美元符号","ico":"excel"},{"id":"excel:Shift F3","cat":"excel","k":"Shift F3","name":"插入函数","hint":"打开函数选择窗口，查找函数并设置参数。","words":"编辑公式 公式函数","ico":"excel"},{"id":"excel:Alt F1","cat":"excel","k":"Alt F1","name":"插入图表","hint":"用当前数据区域在本工作表中创建图表。","words":"生成图表 柱状图","ico":"excel"},{"id":"ppt:F5","cat":"ppt","k":"F5","name":"从头放映","hint":"从第 1 张幻灯片开始播放。","words":"播放幻灯片 开始放映 全屏播放 演示","ico":"ppt"},{"id":"ppt:Shift F5","cat":"ppt","k":"Shift F5","name":"从当前页放映","hint":"直接从正在编辑的这一页开始播放。","words":"当前幻灯片放映 当前页面开始播放 单页放映","ico":"ppt"},{"id":"ppt:Alt F5","cat":"ppt","k":"Alt F5","name":"演示者视图","hint":"以演示者视图启动放映，便于查看演讲备注。","words":"演讲者模式 备注","ico":"ppt"},{"id":"ppt:Esc","cat":"ppt","k":"Esc","name":"退出放映","hint":"放映时返回编辑界面。","words":"结束放映 退出全屏","ico":"ppt"},{"id":"ppt:Ctrl M","cat":"ppt","k":"Ctrl M","name":"新建幻灯片","hint":"在当前页之后插入一张幻灯片。","words":"插入幻灯片 新增一页 新建一页","ico":"ppt"},{"id":"ppt:Ctrl Shift D","cat":"ppt","k":"Ctrl Shift D","name":"复制当前幻灯片","hint":"在缩略图中选中要复制的页，直接生成副本。","words":"复制整页 复制一页","ico":"ppt"},{"id":"ppt:Ctrl D","cat":"ppt","k":"Ctrl D","name":"快速复制对象","hint":"选中图片、文本框或形状，直接创建副本。","words":"复制图形 复制形状 复制图片","ico":"ppt"},{"id":"ppt:Ctrl G","cat":"ppt","k":"Ctrl G","name":"组合对象","hint":"选中多个对象，让它们一起移动和缩放。","words":"组合图形 编组 合并","ico":"ppt"},{"id":"ppt:Ctrl Shift G","cat":"ppt","k":"Ctrl Shift G","name":"取消组合","hint":"将选中的对象组拆分为单独的对象。","words":"解组 拆分 取消编组","ico":"ppt"},{"id":"ppt:Ctrl Shift C","cat":"ppt","k":"Ctrl Shift C","name":"复制格式","hint":"选中有目标样式的文字或对象，复制它的格式。","words":"格式刷 提取格式","ico":"ppt"},{"id":"ppt:Ctrl Shift V","cat":"ppt","k":"Ctrl Shift V","name":"粘贴格式","hint":"用 Ctrl + Shift + C 复制格式后，选中目标对象再应用。","words":"格式刷 套用格式","ico":"ppt"},{"id":"ppt:B","cat":"ppt","k":"B","name":"放映时黑屏","hint":"演示中暂时显示黑色画面，再按一次继续放映。","words":"暂停放映 隐藏画面","ico":"ppt"},{"id":"ppt:W","cat":"ppt","k":"W","name":"放映时白屏","hint":"演示中暂时显示白色画面，再按一次继续放映。","words":"暂停放映 白板","ico":"ppt"},{"id":"ppt:Ctrl L","cat":"ppt","k":"Ctrl L","name":"放映时用激光笔","hint":"在放映中切换为激光笔指针，方便指出重点。","words":"激光指针 红点","ico":"ppt"},{"id":"ppt:Ctrl P","cat":"ppt","k":"Ctrl P","name":"放映时用画笔","hint":"放映时把指针换成笔，在幻灯片上标注。","words":"批注 涂鸦 书写","ico":"ppt"},{"id":"ppt:Ctrl E","cat":"ppt","k":"Ctrl E","name":"放映时用橡皮擦","hint":"放映时将指针切换为橡皮擦。","words":"擦除笔迹","ico":"ppt"},{"id":"ppt:Ctrl A","cat":"ppt","k":"Ctrl A","name":"放映时恢复箭头","hint":"在放映过程中将画笔等工具切回箭头指针。","words":"鼠标指针","ico":"ppt"},{"id":"ppt:N","cat":"ppt","k":"N","name":"放映下一步","hint":"播放下一个动画或前往下一张，也可按右方向键。","words":"下一页 下一张 翻页","ico":"ppt"},{"id":"ppt:P","cat":"ppt","k":"P","name":"放映上一步","hint":"返回上一个动画或上一张，也可按左方向键。","words":"上一页 上一张 翻页","ico":"ppt"}],cats={"edit":{"name":"通用编辑","icon":"edit","color":"violet","words":"通用 文本编辑 办公 文字处理"},"win":{"name":"Windows","icon":"windows","color":"blue","words":"系统与窗口 电脑系统"},"file":{"name":"文件管理","icon":"folder","color":"amber","words":"文件资源管理器 资源管理器 文件夹管理 explorer"},"web":{"name":"浏览器","icon":"globe","color":"teal","words":"谷歌浏览器 网页 Chrome Edge 网站 浏览器"},"word":{"name":"Word","icon":"word","color":"blue","words":"微软文档 文档编辑 文字排版 office"},"excel":{"name":"Excel","icon":"excel","color":"green","words":"电子表格 表格 工作表 工作簿 office"},"ppt":{"name":"PPT","icon":"ppt","color":"orange","words":"演示文稿 PowerPoint 幻灯片 office"}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const q=$('#q'),results=$('#results'),dialog=$('#dialog'),contents=$('#contents'),toast=$('#toast');
+const sections=[
+ ['窗口与系统','desktop',['win:Win Shift S','win:Alt Tab','win:Win D','win:Win L','win:Ctrl Shift Esc','win:Alt F4']],
+ ['通用编辑','edit',['edit:Ctrl C','edit:Ctrl V','edit:Ctrl X','edit:Ctrl Z','edit:Ctrl A','edit:Ctrl S']],
+ ['桌面与输入','keyboard',['win:Win V','win:Win Space','win:Win ←','win:Win →','win:Win R','win:Win I']],
+ ['文件与网页','folder',['file:Win E','file:Ctrl Shift N','file:F2','edit:Ctrl F','web:Ctrl Shift T','web:Ctrl W']]
+];
+const popular=sections.flatMap(s=>s[2]);
+const index=new Map(db.map((item,j)=>[item.id,j]));
+const tabOrder=['hot','all','win','file','edit','web','word','excel','ppt'];
+const groups={hot:{name:'常用',icon:'bolt'},all:{name:'全部',icon:'grid'},...cats,fav:{name:'我的收藏',icon:'star'}};
+const modifiers=['Win','Ctrl','Alt','Shift'];
+const context=item=>item.cat==='web'?'Chrome / Edge':item.cat==='ppt'?'PowerPoint':item.cat==='win'&&item.hint.includes('Windows 11')&&!item.hint.includes('Windows 10')?'Windows 11':cats[item.cat].name;
+function read(key,fallback){try{return JSON.parse(localStorage.getItem('quickkeys1.'+key)??'null')??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('quickkeys1.'+key,JSON.stringify(value));return true}catch{return false}}
+let saved=read('favorites',[]),favs=new Set(Array.isArray(saved)?saved.filter(x=>index.has(x)):[]);
+let theme=read('theme','light'),layout=read('layout','grid')==='list'?'list':'grid',scope='hot',prev='hot',origin='hot',picked=[],messageTimer;
+function feedback(text){
+ clearTimeout(messageTimer);(dialog.open?dialog:document.body).append(toast);toast.textContent=text;toast.classList.add('show');
+ messageTimer=setTimeout(()=>toast.classList.remove('show'),1850);
+}
+function displayTheme(){
+ document.documentElement.dataset.theme=theme;
+ const label=theme==='dark'?'切换浅色模式':'切换深色模式';
+ $('#theme').innerHTML=icon(theme==='dark'?'sun':'moon');$('#theme').title=label;$('#theme').setAttribute('aria-label',label);
+}
+function comb(tokens){
+ return `<div class="comb" aria-label="${tokens.join(' + ')}">${tokens.map(key=>`<kbd class="${'←→↑↓'.includes(key)?'arrow':''}">${key==='Win'?icon('windows',14):''}${key==='Space'?'空格':key}</kbd>`).join('<span aria-hidden="true" class="plus">+</span>')}</div>`
+}
+const low=s=>s.normalize('NFKC').toLowerCase().trim();
+const flat=s=>low(s).replace(/\s+/g,'');
+for(const [j,d] of db.entries()){
+ d.j=j;d.keys=d.k.split(' ');d.rank=popular.indexOf(d.id);
+ d.head=flat(d.name);d.words=low(d.words); d.tags=low(cats[d.cat].name+' '+cats[d.cat].words+' '+context(d));d.body=flat(d.hint);
+}
+function parseKeys(s){
+ let v=low(s).replace(/windows|徽标|meta|开始键|⊞/g,'win').replace(/winwin/g,'win')
+ .replace(/control|ctrol|crtl|控制键/g,'ctrl').replace(/换档键|上档键/g,'shift')
+ .replace(/print\s*screen|prtscn|prtscr|prtsc|印屏/g,'prtsc').replace(/escape|退出键/g,'esc')
+ .replace(/spacebar|空格/g,'space').replace(/回车|enter|return/g,'enter').replace(/退格/g,'backspace')
+ .replace(/page\s*up|上一页键|向上翻页/g,'pgup').replace(/page\s*down|下一页键|向下翻页/g,'pgdn')
+ .replace(/delete|del|删除键/g,'delete').replace(/arrow|方向|箭头|按键|键/g,'').replace(/向?左|left/g,'←').replace(/向?右|right/g,'→')
+ .replace(/向?上|up$/g,m=>m==='up'&&/pgup$/i.test(s)?'up':'↑').replace(/向?下|down/g,'↓')
+ .replace(/pg↑/g,'pgup').replace(/句号|点号|。/g,'.').replace(/分号/g,';').replace(/冒号|:/g,()=>s.toLowerCase().includes('shift')?';':'shift;')
+ .replace(/等号/g,'=').replace(/减号|−/g,'-').replace(/加号|plus/g,'⊕').replace(/%/g,'5')
+ .replace(/\s/g,'').replace(/\+\+$/,'+⊕');
+ if(v==='+')v='⊕';
+ v=v.replace(/([a-z])-(?=[a-z0-9])/g,'$1+').replace(/\+/g,'');
+ if(!v)return null;
+ const tokens=[];
+ while(v){
+ const m=v.match(/^(ctrl|alt|shift|win|esc|prtsc|backspace|delete|enter|space|pgup|pgdn|tab|home|end|f1[0-2]|f[1-9]|[a-z0-9←↑→↓.⊕=;-])/);
+ if(!m)return null;
+ let t=m[0]==='⊕'?'+':m[0];if(tokens.includes(t))return null;
+ tokens.push(t);v=v.slice(m[0].length);
+ }
+ if(tokens.filter(t=>!['win','shift','ctrl','alt'].includes(t)).length>1)return null;
+ return tokens;
+}
+function keyMatch(d,keys){
+ const vals=d.keys.map(x=>x.toLowerCase());
+ const hasKey=keys.some(t=>!['ctrl','shift','win','alt'].includes(t));
+ if(hasKey && keys.length>1 && vals.length!==keys.length)return 0;
+ if(!keys.every(t=>vals.includes(t)||(t==='='&&vals.includes('+'))))return 0;
+ return vals.length===keys.length?120:60;
+}
+function strip(s){
+ const v=low(s).replace(/[？?！!]/g,'').replace(/(的)?(快捷键|组合键|快捷方式)|怎么才能|如何|怎么|怎样|哪个键|是什么|有哪些|请问|电脑上|按什么键|用什么键|可以用|调出|一键|快速(?=关机|截|锁|回|切换|打开)|快捷键是啥/g,'').replace(/^的|的$/g,'').trim();
+ return v||low(s);
+}
+function find(query){
+ const s=strip(query), keys=parseKeys(s);
+ if(keys&&s!=='windows')return db.map(d=>[d,keyMatch(d,keys)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].keys.length-b[0].keys.length).map(x=>x[0]);
+ let words=s.replace(/(powerpoint|excel|word|ppt|chrome|edge|windows|浏览器|文件管理|通用编辑|表格)(?:的)?/g,' $1 ').trim().split(/\s+/);
+ if(words[0]==='windows'&&words.length>1)words.shift();
+ return db.map(d=>{
+ let score=0;
+ for(const term of words){
+ const kt=term==='windows'?null:parseKeys(term);
+ if(kt && keyMatch(d,kt)){score+=25;continue}
+ if(d.head===term)score+=120;
+ else if(d.head.includes(term))score+=85;
+ else if(d.words.split(' ').includes(term))score+=73;
+ else if(d.tags.includes(term))score+=55;
+ else if(d.words.includes(term))score+=46;
+ else if(d.body.includes(term)&&(!/^[a-z]+$/.test(term)||term.length>2))score+=18;
+ else if(['excel','word','ppt','powerpoint','office','表格'].includes(term)&&words.length>1&&d.cat==='edit'&&['copy','cut','paste','save','undo','redo','print','search','new','folder','bold'].includes(d.ico))score+=3;
+ else return [d,0];
+ }
+ return [d,score]
+ }).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||Number(b[0].rank>=0)-Number(a[0].rank>=0)).map(x=>x[0]);
+}
+function card(d,show){
+ const liked=favs.has(d.id);
+ return `<article class="card">
+ <button class="label" data-open="${d.j}" aria-label="${context(d)}，${d.name}，${d.keys.join(' + ')}，查看键位与用法">${d.name}</button>
+ ${comb(d.keys)}
+ <span class="ctx" data-print="${context(d)}">${show?context(d):''}</span>
+ <button class="square favorite" data-star="${d.j}" aria-pressed="${liked}" title="${liked?'取消收藏':'收藏'}" aria-label="${liked?'取消收藏':'收藏'}${d.name}">${icon('star')}</button>
+ </article>`;
+}
+function render(){
+ let value=q.value.trim(), base=value?find(value):db, shown=base;
+ if(scope==='fav')shown=value?base.filter(x=>favs.has(x.id)):Array.from(favs).reverse().map(id=>db[index.get(id)]);
+ else if(scope==='hot')shown=value?base.filter(d=>d.rank!==-1):popular.map(id=>db[index.get(id)]);
+ else if(scope!=='all')shown=base.filter(d=>d.cat===scope);
+ const isHome=scope==='hot'&&!value,isCatalog=scope==='all'&&!value;
+ $('#heading').textContent=value?(scope==='all'?'搜索结果':groups[scope].name+' · 搜索结果'):(scope==='fav'?'我的收藏':groups[scope].name);
+ $('#resultsLabel').classList.toggle('unseen',isHome||isCatalog);
+ $('#total').textContent=shown.length+' 条';$('#mine').setAttribute('aria-pressed',scope==='fav');$('#saved').textContent=favs.size||'';
+ $('#catName').textContent=cats[scope]?cats[scope].name:'更多分类';
+ $('.category').classList.toggle('current',!!cats[scope]);$('#category').value=cats[scope]?scope:'';
+ $('#clear').hidden=!q.value;$('#slash').hidden=!!q.value;
+ $('#print').disabled=!shown.length;
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===scope));
+ $('.quick').hidden=true;
+ for(const id of ['list','grid'])$('#'+id).setAttribute('aria-pressed',layout===id);
+ results.classList.toggle('rows',layout==='list'&&shown.length>0);
+ results.classList.toggle('home',isHome);
+ results.classList.toggle('catalog',isCatalog);
+ let more=$('#more');more.innerHTML='';
+ if(!shown.length){
+ const emptyFav=scope==='fav'&&!favs.size&&!value,outside=base.length&&scope!=='all'&&value;
+ results.innerHTML=`<div class="empty">${icon(emptyFav?'star':'search',36)}<h3>${emptyFav?'还没有收藏':outside?'当前分类里没有匹配项':'没找到匹配的快捷键'}</h3><p>${emptyFav?'点击操作右侧的星标即可收藏。':outside?'全部分类中找到 '+base.length+' 条结果。':'试试“锁屏”或 Win + L。'}</p><button class="secondary" data-go="${outside?'all':'reset'}">${outside?'查看全部分类':emptyFav?'浏览常用快捷键':'清空搜索'}</button></div>`;
+ return;
+ }
+ if(isHome){
+  results.innerHTML=sections.map(([name,ico,ids])=>`<section class="group"><h3>${icon(ico,17)}${name}</h3>${ids.map(id=>card(db[index.get(id)],false)).join('')}</section>`).join('');
+ }else if(isCatalog){
+  results.innerHTML=tabOrder.slice(2).map(t=>{
+   const items=shown.filter(d=>d.cat===t);
+   const title=({web:'浏览器 · Chrome / Edge',ppt:'PowerPoint'})[t]||cats[t].name;
+   return `<section class="group"><h3>${title}<span>${items.length} 条</span></h3><div class="groupItems">${items.map(d=>card(d,context(d)==='Windows 11')).join('')}</div></section>`;
+  }).join('');
+ }else{
+  const mixed=scope==='all'||scope==='fav';
+  results.innerHTML=shown.map(d=>card(d,mixed||context(d)==='Windows 11')).join('');
+ }
+ if(isHome)more.innerHTML=`<button class="textLink" data-go="all">全部 ${db.length} 条快捷键 ${icon('right',16)}</button>`;
+ else if(value&&base.length>shown.length)more.innerHTML=`<button class="secondary" data-go="all">查看全部 ${base.length} 条搜索结果 ${icon('right')}</button>`;
+}
+function toggle(d){
+ const had=favs.has(d.id);if(had)favs.delete(d.id);else favs.add(d.id);
+ const ok=write('favorites',[...favs]);render();
+ feedback(ok?(had?'已取消收藏':'已加入我的收藏'):'浏览器限制了存储，收藏仅本次有效');
+}
+function go(tab,clear=false){
+ scope=tab;if(clear)q.value='';
+ if(!q.value.trim())origin=tab;
+ render();window.scrollTo(0,0);
+}
+function updateSearch(){
+ if(q.value.trim()){if(scope==='hot')scope='all'}
+ else if(scope==='all'&&origin==='hot')scope='hot';
+ render();window.scrollTo(0,0);
+}
+function clearQuery(){q.value='';updateSearch();q.focus()}
+function globalSearch(value){
+ origin='hot';scope='all';q.value=value;render();window.scrollTo(0,0);
+}
+function reset(){go('hot',true)}
+function paint(){
+ $$('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i,el.classList.contains('logo')?26:20));
+ $('#category').innerHTML='<option value="" disabled>选择分类</option>'+tabOrder.slice(2).map(t=>`<option value="${t}">${groups[t].name}</option>`).join('');
+ $('#tabs').innerHTML=tabOrder.map(t=>`<button data-tab="${t}" aria-pressed="false">${groups[t].name}</button>`).join('');
+ displayTheme();render();
+}
+function wire(){
+ $('#home').onclick=reset;
+ $('#mine').onclick=()=>{if(scope==='fav')go(prev,true);else{prev=scope;go('fav',true)}};
+ $('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';displayTheme();write('theme',theme)};
+ $('#grid').onclick=$('#list').onclick=e=>{layout=e.currentTarget.id;write('layout',layout);render()};
+ $('#print').onclick=()=>window.print();
+ $('#pick').onclick=()=>picker(q.value.trim()?parseKeys(q.value)||[]:[]);
+ $('#tabs').onclick=e=>{const btn=e.target.closest('button');if(btn){const t=btn.dataset.tab;origin=t;go(t)}};
+ $('#category').onchange=e=>{origin=e.target.value;go(origin)};
+ const shortcuts=$('.quick');
+ q.addEventListener('click',()=>{shortcuts.hidden=!!q.value||scope!=='hot'||!shortcuts.hidden});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.searchbox'))shortcuts.hidden=true});
+ $('.searchbox').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))shortcuts.hidden=true});
+ shortcuts.onclick=e=>{if(e.target.matches('button'))globalSearch(e.target.textContent)};
+ q.addEventListener('input',updateSearch);
+ $('#clear').onclick=clearQuery;
+ $('#help').onclick=$('#sources').onclick=help;
+ document.querySelector('main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {open,star,go:dest}=b.dataset;
+ if(open!=null)detail(db[open]);
+ if(star!=null){toggle(db[star]);if(e.detail===0)$(`[data-star="${star}"]`)?.focus({preventScroll:true})}
+ if(dest){if(dest==='reset')reset();else{origin=dest;go(dest)}}
+ });
+ document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(dialog.open){if(e.key==='Escape'){e.preventDefault();dialog.close()}return}
+ if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();q.select();window.scrollTo(0,0)}
+ if(e.key==='Escape'){e.preventDefault();if(!shortcuts.hidden)shortcuts.hidden=true;else if(q.value)clearQuery();else q.blur()}
+ if(e.key==='Enter'&&document.activeElement===q){e.preventDefault();shortcuts.hidden=true;if($('#results .label'))$('#results .label').click()}
+ });
+ window.addEventListener('scroll',()=>{$('#back').hidden=window.scrollY<400;$('.tools').classList.toggle('pinned',window.scrollY>$('.top').offsetHeight)},{passive:true});$('#back').onclick=()=>window.scrollTo(0,0);
+ $('#close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{toast.classList.remove('show');document.body.append(toast)});
+ window.addEventListener('storage',e=>{if(e.key==='quickkeys1.favorites'){const list=read('favorites',[]);if(Array.isArray(list)){favs=new Set(list.filter(x=>index.has(x)));render();}}});
+ function resize(){q.placeholder=window.innerWidth<540?'搜索操作或快捷键':'搜索操作或快捷键，如 截图、Ctrl + C'}
+ resize();window.addEventListener('resize',resize);
+}
+const keyboard=[
+ ['Esc','_:0.55','F1','F2','F3','F4','_:0.65','F5','F6','F7','F8','_:0.65','F9','F10','F11','F12','_:0.45','PrtSc','Scroll','Pause'],
+ ['~','1','2','3','4','5','6','7','8','9','0','-','=','Backspace:2.1','_:0.5','Ins','Home','PgUp'],
+ ['Tab:1.6','Q','W','E','R','T','Y','U','I','O','P','[',']','\\:1.5','_:0.5','Delete','End','PgDn'],
+ ['Caps:1.85','A','S','D','F','G','H','J','K','L',';',"'","Enter:2.35",'_:3.75'],
+ ['Shift:2.3','Z','X','C','V','B','N','M',',','.','/','Shift:2.9','_:1.6','↑','_:1.1'],
+ ['Ctrl:1.4','Win:1.4','Alt:1.4','Space:5.9','Alt:1.4','Win:1.4','Menu:1.4','Ctrl:1.4','_:0.5','←','↓','→']
+];
+const available=[...new Set(db.flatMap(d=>d.keys))];
+function keyName(t){return ({'Space':'空格','=':'= +',';':'; :','Backspace':'← 退格','Delete':'Del','Scroll':'ScrLk','Pause':'Pau','Menu':'☰'})[t]||t}
+function pad(keys,canPick){
+ const tag=canPick?'button':'span';
+ return `<div class="pad" ${canPick?'role="group" aria-label="点选组合键"':'aria-hidden="true"'}>${keyboard.map(row=>`<div class="padRow">${row.map(cell=>{
+ const [key,w=1]=cell.split(':');
+ if(key==='_')return `<i style="--unit:${w}"></i>`;
+ const sel=keys.includes(key)||(key==='='&&keys.includes('+'));
+ return `<${tag} style="--unit:${w}" class="boardKey${sel?' sel':''}" ${canPick?`data-key="${key}" aria-pressed="${sel}" aria-label="${key==='='?'等号或加号':key}" ${available.includes(key)?'':'disabled title="暂无相关快捷键"'}`:''}>${keyName(key)}</${tag}>`;
+ }).join('')}</div>`).join('')}</div>`;
+}
+function present(html){
+ contents.innerHTML=html;
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
+function picker(initial=[]){
+ picked=initial.map(k=>available.find(x=>x.toLowerCase()===k.toLowerCase())).filter(Boolean);
+ present(`<h2 id="dialogTitle">按键反查</h2><p class="desc">点击下方按键组成快捷键，再点一次取消选择。</p>
+ ${pad(picked,true)}<div class="chosen"><div id="selection" aria-live="polite"></div><button class="quiet" id="resetKeys">清空</button></div>
+ <div class="footact"><span class="tip" id="matches" aria-live="polite"></span><button class="primary" id="apply">查看结果 ${icon('right',17)}</button></div>`);
+ function refresh(){
+ const value=picked.join(' + '),found=value?find(value):[];
+ $('#selection').innerHTML=value?comb(picked):'<span class="tip">请选择按键</span>';
+ $$('.boardKey').forEach(b=>{const val=b.dataset.key, on=picked.includes(val)||(val==='='&&picked.includes('+'));b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+ $('#apply').disabled=!found.length;$('#resetKeys').disabled=!picked.length;
+ $('#matches').textContent=!value?'':!found.length?'没有匹配项，试试换一个键':found.length===1?context(found[0])+' · '+found[0].name:'找到 '+found.length+' 条结果';
+ }
+ $('.pad').onclick=e=>{
+ let k=e.target.dataset.key;if(!k)return;
+ if(k==='='&&picked.includes('+'))k='+';
+ if(picked.includes(k))picked=picked.filter(x=>x!==k);
+ else{if(!modifiers.includes(k))picked=picked.filter(x=>modifiers.includes(x));picked.push(k)}
+ const order=t=>modifiers.includes(t)?modifiers.indexOf(t):5;
+ picked.sort((a,b)=>order(a)-order(b));
+ if(picked.includes('=')||picked.includes('+')){
+ const m=picked.filter(t=>modifiers.includes(t));
+ picked=[...m,m.includes('Ctrl')||m.includes('Win')?'+':'='];
+ }
+ refresh();
+ };
+ $('#resetKeys').onclick=()=>{picked=[];refresh()};
+ $('#apply').onclick=()=>{dialog.close();globalSearch(picked.join(' + '))};
+ refresh();
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true}catch{
+ const box=document.createElement('textarea');box.value=text;box.style.cssText="position:absolute;opacity:0;inset:0 auto auto 0;pointer-events:none";dialog.append(box);box.select();
+ try{return document.execCommand('copy')}catch{return false}finally{box.remove()}
+ }
+}
+function detail(d){
+ let keys=d.keys,notes=[];
+ if(keys.some(t=>['Ctrl','Alt','Shift','Win'].includes(t))&&keys.length>1)notes.push('按住 '+keys.slice(0,-1).join(' 和 ')+'，再按 '+(keys.at(-1)==='Space'?'空格':keys.at(-1))+'。');
+ if(keys.includes('Win'))notes.push('Win 是带 Windows 标志的键。');
+ if(keys.some(k=>/^F\d+$|PrtSc/.test(k)))notes.push('部分笔记本需同时按住 Fn。');
+ if(d.cat==='web')notes.push('适用于 Windows 版 Chrome 和 Edge。');
+ if(keys.includes('Shift')||keys.includes('Ctrl')||keys.includes('Alt'))notes.push('左右同名键任选一侧即可。');
+ present(`<div class="ctx">${icon(cats[d.cat].icon,16)}${context(d)}</div><h2 id="dialogTitle">${d.name}</h2>${comb(keys)}<p class="desc">${d.hint}</p>${pad(keys,false)}<p class="note">${notes.join('')}</p>
+ <div class="footact"><button id="reverse" class="secondary">${icon('keyboard')}按键反查</button><button class="secondary" id="copy">${icon('copy')}复制按键</button><button id="detailStar" class="primary"></button></div>`);
+ let b=$('#detailStar');
+ function sync(){
+ b.setAttribute('aria-pressed',favs.has(d.id));b.classList.toggle('starred',favs.has(d.id));b.innerHTML=icon('star')+(favs.has(d.id)?'已收藏':'收藏');
+ }
+ sync();b.onclick=()=>{toggle(d);sync()};
+ $('#reverse').onclick=()=>picker(keys);
+ $('#copy').onclick=async()=>feedback(await copyText(keys.join(' + '))?'已复制按键组合':'无法写入剪贴板，请手动复制');
+}
+function help(){
+ const ms='https://support.microsoft.com/zh-cn/';
+ const refs=[['Windows',ms+'accessibility/windows/keyboard-shortcuts-in-windows'],['Edge',ms+'edge/keyboard-shortcuts-in-microsoft-edge'],['Chrome','https://support.google.com/chrome/answer/157179?hl=zh-CN'],['Word',ms+'accessibility/word/keyboard-shortcuts-in-word'],['Excel',ms+'accessibility/excel/keyboard-shortcuts-in-excel'],['PPT 编辑',ms+'accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations'],['PPT 放映',ms+'accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations']];
+ present(`<h2 id="dialogTitle">使用说明</h2>
+ <div class="part"><strong>查操作</strong><p>输入“截图”“恢复网页”或“Excel 求和”。在常用页搜索时会查全部分类，切换分类可缩小范围。</p></div>
+ <div class="part"><strong>查按键</strong><p>在搜索框里输入 Ctrl + D，或点「按键反查」在屏幕键盘上选键。无需实际按下组合键。</p></div>
+ <div class="part"><strong>看键位</strong><p>点击条目即可查看键位图和操作说明。Win 是 Windows 徽标键，PrtSc 是截屏键。部分笔记本的功能键需配合 Fn。</p></div>
+ <div class="part"><strong>收藏与打印</strong><p>点击星标收藏，点击打印机图标打印当前列表。收藏保存在当前浏览器中，移动文件或清除浏览器数据后可能丢失。</p></div>
+ <div class="part"><strong>页内操作</strong><p>按 / 聚焦搜索框，按 Enter 查看第一条结果，按 Esc 清空搜索或关闭弹窗。</p></div>
+ <div class="part"><strong>适用范围</strong><p>收录 ${db.length} 条 Windows 电脑常用操作。Office 按 Windows 桌面版整理，键位图采用常见美式布局。实际效果会受软件版本、输入法及自定义设置影响。</p></div>
+ <div class="sources"><p>查询可离线使用。以下官方参考资料需联网打开。</p>${refs.map(([n,u])=>`<a target="_blank" rel="noopener noreferrer" href="${u}">${n} ↗</a>`).join('')}</div>`);
+}
+paint();wire();
+</script>
+</body>
+</html>
